@@ -1,0 +1,19 @@
+/* V6: no rectangular veil around the species panel. Keep click interception,
+   focus management, original imagery, and the panel's own entrance animation. */
+.modal-backdrop.detail-backdrop,
+.modal-backdrop.detail-backdrop.is-closing {
+  background: transparent !important;
+  box-shadow: none;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  animation: none !important;
+  border-radius: 0;
+}
+.detail-backdrop .museum-detail { box-shadow: none; }
+/* Match the institutional logo's visual weight; leave navigation room. */
+.brand-obrevision { width:clamp(100px,9.3vw,148px); height:46px; object-fit:contain; }
+@media(max-width:1280px){.brand-obrevision{width:104px;height:40px}}
+@media(max-width:750px){.brand-obrevision{width:70px;height:34px}}
+/* Grow Quibar by ~14% without resizing the speech bubble or footer. */
+.catalog-guide img{width:120px;height:120px;object-fit:contain;flex:none;align-self:flex-end;}
+@media(max-height:740px){.catalog-guide img{width:92px;height:92px}}

@@ -1,0 +1,573 @@
+{
+ "origen": "MySQL 2026-12-12 00:44",
+ "especies": [
+  {
+   "id_especie": 1,
+   "id_categoria": 1,
+   "nombre_comun": "Cisne de cuello negro",
+   "nombre_cientifico": "Cygnus Melancoryphus",
+   "descripcion": "Ave acuática grande, inconfundible por su cuerpo blanco, cuello negro y una llamativa carúncula (protuberancia) roja en la base del pico.",
+   "habitat": "Lagos, lagunas y humedales de aguas tranquilas, dulces o salobres.",
+   "alimentacion": "Principalmente vegetariano. Come algas, plantas acuáticas tiernas y ocasionalmente pequeños invertebrados.",
+   "estado_conservacion": "Preocupación Menor (LC)",
+   "actividad": "diurna",
+   "tipo_presencia": "comun",
+   "dato_curioso": "Los padres suelen llevar a sus crías (polluelos) montadas en la espalda mientras nadan para protegerlas y darles calor.",
+   "visible": 1,
+   "estado_registro": "activo"
+  },
+  {
+   "id_especie": 2,
+   "id_categoria": 1,
+   "nombre_comun": "Pato jergón",
+   "nombre_cientifico": "Anas georgica",
+   "descripcion": "Pato de tamaño mediano con plumaje pardo moteado para camuflarse. Destaca su pico amarillo con la punta negra.",
+   "habitat": "Muy adaptable. Habita en humedales, ríos, lagos y tranques agrícolas a lo largo de casi todo el país.",
+   "alimentacion": "Omnívoro. Consume semillas, pastos, insectos acuáticos y pequeños crustáceos.",
+   "estado_conservacion": "Preocupación Menor (LC)",
+   "actividad": "diurna",
+   "tipo_presencia": "comun",
+   "dato_curioso": "Es uno de los patos más abundantes de Chile. Cuando vuela en bandada, suele ir formando líneas o una \"V\" irregular.",
+   "visible": 1,
+   "estado_registro": "activo"
+  },
+  {
+   "id_especie": 3,
+   "id_categoria": 1,
+   "nombre_comun": "Tagua común",
+   "nombre_cientifico": "Fulica armillata",
+   "descripcion": "Ave acuática robusta de plumaje negro ceniciento. Destaca su escudete (frente) amarillo y pico amarillento con manchas rojas.",
+   "habitat": "Lagunas y humedales con abundante vegetación en las orillas (como totoras o juncos) para esconderse.",
+   "alimentacion": "Brotes tiernos de vegetación acuática, semillas y algunos pequeños invertebrados del barro.",
+   "estado_conservacion": "Preocupación Menor (LC)",
+   "actividad": "diurna",
+   "tipo_presencia": "comun",
+   "dato_curioso": "Son pésimas voladoras desde el reposo. Para despegar, necesitan tomar vuelo corriendo un largo trecho sobre el agua chapoteando con sus grandes patas.",
+   "visible": 1,
+   "estado_registro": "activo"
+  },
+  {
+   "id_especie": 4,
+   "id_categoria": 1,
+   "nombre_comun": "Pato rana",
+   "nombre_cientifico": "Oxyura ferruginea",
+   "descripcion": "Pato buceador pequeño. En época reproductiva, el macho luce un hermoso color castaño rojizo y un pico azul celeste brillante.",
+   "habitat": "Lagunas profundas y cuerpos de agua dulce con aguas tranquilas.",
+   "alimentacion": "Semillas, raíces acuáticas e insectos bentónicos (del fondo del agua).",
+   "estado_conservacion": "Preocupación Menor (LC)",
+   "actividad": "diurna",
+   "tipo_presencia": "frecuente",
+   "dato_curioso": "El macho de esta especie posee el órgano reproductivo más largo en proporción a su cuerpo de todas las aves vertebradas.",
+   "visible": 1,
+   "estado_registro": "activo"
+  },
+  {
+   "id_especie": 5,
+   "id_categoria": 1,
+   "nombre_comun": "Pato cuchara",
+   "nombre_cientifico": "Spatula platalea",
+   "descripcion": "Pato de tamaño medio, absolutamente inconfundible por su enorme y desproporcionado pico oscuro en forma de espátula.",
+   "habitat": "Lagunas someras (poco profundas) y humedales costeros ricos en nutrientes.",
+   "alimentacion": "Filtra plancton, microorganismos y semillas del limo y barro acuático.",
+   "estado_conservacion": "Preocupación Menor (LC)",
+   "actividad": "diurna",
+   "tipo_presencia": "frecuente",
+   "dato_curioso": "Su peculiar pico tiene pequeñas lamelas (como los dientes de una peineta) en los bordes que funcionan como una red perfecta para filtrar su comida del agua lodosa.",
+   "visible": 1,
+   "estado_registro": "activo"
+  },
+  {
+   "id_especie": 6,
+   "id_categoria": 1,
+   "nombre_comun": "Pato anteojillo",
+   "nombre_cientifico": "Speculanas specularis",
+   "descripcion": "Pato de tonos pardos y cobrizos oscuros. Su marca registrada es una gran mancha blanca ovalada delante del ojo y otra en la garganta.",
+   "habitat": "Ríos correntosos y lagos rodeados de bosques, principalmente en el sur de Chile.",
+   "alimentacion": "Semillas, hojas de plantas acuáticas y pequeños invertebrados.",
+   "estado_conservacion": "Casi Amenazado (NT)",
+   "actividad": "diurna",
+   "tipo_presencia": "ocasional",
+   "dato_curioso": "Su vocalización es muy particular; en lugar de hacer el típico graznido de pato, emite un sonido similar al ladrido de un perro pequeño.",
+   "visible": 1,
+   "estado_registro": "activo"
+  },
+  {
+   "id_especie": 7,
+   "id_categoria": 1,
+   "nombre_comun": "Huala",
+   "nombre_cientifico": "Podiceps major",
+   "descripcion": "Ave zambullidora grande y elegante, de cuello largo con tonos rojizos y un pico muy afilado como una daga.",
+   "habitat": "Lagos abiertos, estuarios y zonas costeras marinas tranquilas.",
+   "alimentacion": "Principalmente carnívora. Caza peces pequeños, pancoras (cangrejos) y alevines.",
+   "estado_conservacion": "Preocupación Menor (LC)",
+   "actividad": "diurna",
+   "tipo_presencia": "frecuente",
+   "dato_curioso": "Construyen nidos flotantes usando algas y juncos, los cuales anclan a la vegetación acuática para que no se los lleve la corriente.",
+   "visible": 1,
+   "estado_registro": "activo"
+  },
+  {
+   "id_especie": 8,
+   "id_categoria": 1,
+   "nombre_comun": "Blanquillo",
+   "nombre_cientifico": "Podiceps occipitalis",
+   "descripcion": "Zambullidor pequeño de plumaje gris muy claro (casi blanco). En su cabeza tiene un penacho de plumas amarillentas detrás del ojo.",
+   "habitat": "Lagunas altoandinas en verano y lagos de tierras bajas o costas en invierno.",
+   "alimentacion": "Crustáceos pequeños, insectos acuáticos y sus larvas.",
+   "estado_conservacion": "Preocupación Menor (LC)",
+   "actividad": "diurna",
+   "tipo_presencia": "frecuente",
+   "dato_curioso": "Tienen las patas ubicadas muy atrás en su cuerpo; esto los hace extremadamente torpes para caminar en tierra, pero los convierte en buceadores excepcionales.",
+   "visible": 1,
+   "estado_registro": "activo"
+  },
+  {
+   "id_especie": 9,
+   "id_categoria": 3,
+   "nombre_comun": "Playero de Baird",
+   "nombre_cientifico": "Calidris bairdii",
+   "descripcion": "Ave playera pequeña de tonos pardos escamosos en el dorso, pecho claro y patas cortas y negras.",
+   "habitat": "Orillas fangosas de lagos, humedales y playas arenosas.",
+   "alimentacion": "Insectos, pequeños moluscos y crustáceos que picotea rápidamente en el barro húmedo.",
+   "estado_conservacion": "Preocupación Menor (LC)",
+   "actividad": "diurna",
+   "tipo_presencia": "frecuente",
+   "dato_curioso": "Es un \"maratonista\" extremo. Es un ave migratoria que cría en el Ártico y viaja miles de kilómetros hasta la Patagonia chilena cada año.",
+   "visible": 1,
+   "estado_registro": "activo"
+  },
+  {
+   "id_especie": 10,
+   "id_categoria": 2,
+   "nombre_comun": "Becacina",
+   "nombre_cientifico": "Gallinago magellanica",
+   "descripcion": "Ave de humedal con un plumaje pardo muy críptico (camuflado) y un pico extremadamente largo y recto.",
+   "habitat": "Vegas, pantanos, pastizales inundados y orillas de riachuelos.",
+   "alimentacion": "Lombrices, insectos y larvas que extrae sondeando profundamente en el barro blando.",
+   "estado_conservacion": "Preocupación Menor (LC)",
+   "actividad": "crepuscular",
+   "tipo_presencia": "comun",
+   "dato_curioso": "En sus vuelos de cortejo caen en picada, y el aire pasando por las plumas de su cola genera un sonido vibrante idéntico al balido de una oveja.",
+   "visible": 1,
+   "estado_registro": "activo"
+  },
+  {
+   "id_especie": 11,
+   "id_categoria": 2,
+   "nombre_comun": "Garza grande",
+   "nombre_cientifico": "Ardea alba",
+   "descripcion": "Garza alta y muy esbelta. Plumaje completamente blanco puro, con patas negras y un largo pico amarillo.",
+   "habitat": "Orillas de ríos, lagos, humedales y estuarios buscando alimento en aguas someras.",
+   "alimentacion": "Peces, ranas, reptiles pequeños y roedores.",
+   "estado_conservacion": "Preocupación Menor (LC)",
+   "actividad": "diurna",
+   "tipo_presencia": "comun",
+   "dato_curioso": "Durante la época de cría, le crecen plumas largas y sedosas en la espalda llamadas \"aigrettes\", que en el pasado las pusieron al borde de la extinción porque se usaban para adornar sombreros.",
+   "visible": 1,
+   "estado_registro": "activo"
+  },
+  {
+   "id_especie": 12,
+   "id_categoria": 4,
+   "nombre_comun": "Huairavo",
+   "nombre_cientifico": "Nycticorax nycticorax",
+   "descripcion": "Garza de hábitos principalmente nocturnos, cuerpo robusto, corona oscura y ojos rojizos.",
+   "habitat": "Humedales, riberas y sectores con vegetación densa.",
+   "alimentacion": "Peces, anfibios, crustáceos e insectos.",
+   "estado_conservacion": "Preocupación Menor (LC)",
+   "actividad": "nocturna",
+   "tipo_presencia": "frecuente",
+   "dato_curioso": "Su característico canto nocturno forma parte de diversas tradiciones populares del sur de Chile.",
+   "visible": 1,
+   "estado_registro": "activo"
+  },
+  {
+   "id_especie": 13,
+   "id_categoria": 4,
+   "nombre_comun": "Lechuza blanca",
+   "nombre_cientifico": "Tyto alba",
+   "descripcion": "Ave rapaz nocturna de tonos pálidos y dorados, inconfundible por su rostro aplanado en forma de corazón.",
+   "habitat": "Bosques abiertos, zonas agrícolas, graneros viejos y campanarios de iglesias.",
+   "alimentacion": "Estrictamente carnívora. Principalmente ratones y pequeños roedores silvestres.",
+   "estado_conservacion": "Preocupación Menor (LC)",
+   "actividad": "nocturna",
+   "tipo_presencia": "frecuente",
+   "dato_curioso": "Tienen bordes aserrados especiales en las plumas de sus alas que rompen la turbulencia del aire, permitiéndoles volar en absoluto silencio para sorprender a sus presas.",
+   "visible": 1,
+   "estado_registro": "activo"
+  },
+  {
+   "id_especie": 14,
+   "id_categoria": 6,
+   "nombre_comun": "Hued hued del sur",
+   "nombre_cientifico": "Pteroptochos tarnii",
+   "descripcion": "Ave de sotobosque, de tamaño mediano y aspecto regordete. Color castaño oscuro con parche rufo en el pecho, patas grandes y cola levantada.",
+   "habitat": "Exclusivo de los bosques húmedos templados del sur de Chile, moviéndose por el suelo entre la vegetación densa y quilas.",
+   "alimentacion": "Insectos, gusanos, escarabajos y semillas que busca escarbando agresivamente la hojarasca.",
+   "estado_conservacion": "Preocupación Menor (LC)",
+   "actividad": "diurna",
+   "tipo_presencia": "frecuente",
+   "dato_curioso": "Su nombre es una onomatopeya perfecta. Su canto territorial resuena fuertemente en el bosque como un potente \"¡huet-huet!\".",
+   "visible": 1,
+   "estado_registro": "activo"
+  },
+  {
+   "id_especie": 15,
+   "id_categoria": 8,
+   "nombre_comun": "Flamenco chileno",
+   "nombre_cientifico": "Phoenicopterus chilensis",
+   "descripcion": "Ave inconfundible, alta y estilizada. De cuello y patas larguísimas, plumaje rosado pálido y \"rodillas\" (articulaciones) rojas.",
+   "habitat": "Salares altoandinos, lagunas someras, salobres y algunos estuarios costeros.",
+   "alimentacion": "Microalgas y pequeños crustáceos planctónicos que filtra del fango.",
+   "estado_conservacion": "Casi Amenazado (NT)",
+   "actividad": "diurna",
+   "tipo_presencia": "ocasional",
+   "dato_curioso": "No nacen rosados; nacen grises. El color rosado lo adquieren de los pigmentos (carotenoides) presentes en los pequeños crustáceos de los que se alimentan.",
+   "visible": 1,
+   "estado_registro": "activo"
+  },
+  {
+   "id_especie": 16,
+   "id_categoria": 3,
+   "nombre_comun": "Gaviota de Franklin",
+   "nombre_cientifico": "Leucophaeus pipixcan",
+   "descripcion": null,
+   "habitat": null,
+   "alimentacion": null,
+   "estado_conservacion": null,
+   "actividad": "diurna",
+   "tipo_presencia": "frecuente",
+   "dato_curioso": null,
+   "visible": 1,
+   "estado_registro": "activo"
+  },
+  {
+   "id_especie": 17,
+   "id_categoria": 1,
+   "nombre_comun": "Yeco",
+   "nombre_cientifico": "Nannopterum brasilianum",
+   "descripcion": "hoila",
+   "habitat": "",
+   "alimentacion": "",
+   "estado_conservacion": "",
+   "actividad": "diurna",
+   "tipo_presencia": "frecuente",
+   "dato_curioso": "",
+   "visible": 1,
+   "estado_registro": "activo"
+  }
+ ],
+ "categorias": [
+  {
+   "id_categoria": 1,
+   "nombre_categoria": "Aves acuáticas",
+   "descripcion": "Aves vinculadas a lagunas, embalses, humedales y cuerpos de agua.",
+   "visible": 1
+  },
+  {
+   "id_categoria": 2,
+   "nombre_categoria": "Aves de ribera y orilla",
+   "descripcion": "Aves observadas cerca de riberas, vegas, lagunas y márgenes de cuerpos de agua.",
+   "visible": 1
+  },
+  {
+   "id_categoria": 3,
+   "nombre_categoria": "Aves migratorias o playeras",
+   "descripcion": "Especies asociadas a desplazamientos estacionales y zonas ribereñas.",
+   "visible": 1
+  },
+  {
+   "id_categoria": 4,
+   "nombre_categoria": "Aves nocturnas y crepusculares",
+   "descripcion": "Aves activas principalmente durante la noche o el crepúsculo.",
+   "visible": 1
+  },
+  {
+   "id_categoria": 5,
+   "nombre_categoria": "Rapaces diurnas",
+   "descripcion": "Aves de presa observadas principalmente durante el día.",
+   "visible": 1
+  },
+  {
+   "id_categoria": 6,
+   "nombre_categoria": "Aves de bosque y matorral",
+   "descripcion": "Especies características de bosques y vegetación arbustiva.",
+   "visible": 1
+  },
+  {
+   "id_categoria": 7,
+   "nombre_categoria": "Aves comunes o generalistas",
+   "descripcion": "Especies presentes en diversos entornos naturales o intervenidos.",
+   "visible": 1
+  },
+  {
+   "id_categoria": 8,
+   "nombre_categoria": "Aves raras u ocasionales",
+   "descripcion": "Especies de ocurrencia menos frecuente o que pueden requerir validación.",
+   "visible": 1
+  }
+ ],
+ "imagenes": [
+  {
+   "id_especie": 1,
+   "tipo_imagen": "icono",
+   "sexo": "no_especificado",
+   "orden": 1,
+   "es_principal": 1,
+   "ruta_relativa": "especies/1/iconos/64-v1-1db048c2f901cdf3.png",
+   "activo": 1
+  },
+  {
+   "id_especie": 1,
+   "tipo_imagen": "ficha",
+   "sexo": "macho",
+   "orden": 1,
+   "es_principal": 0,
+   "ruta_relativa": "especies/1/imagenes/macho/3-v1-5e126e463328aca1.jpg",
+   "activo": 1
+  },
+  {
+   "id_especie": 1,
+   "tipo_imagen": "ficha",
+   "sexo": "hembra",
+   "orden": 1,
+   "es_principal": 0,
+   "ruta_relativa": "especies/1/imagenes/hembra/6-v1-0e91481b7b37a7a0.jpg",
+   "activo": 1
+  },
+  {
+   "id_especie": 1,
+   "tipo_imagen": "ficha",
+   "sexo": "macho",
+   "orden": 2,
+   "es_principal": 0,
+   "ruta_relativa": "especies/1/imagenes/macho/4-v1-4b687d0c33cf07fc.jpg",
+   "activo": 1
+  },
+  {
+   "id_especie": 1,
+   "tipo_imagen": "ficha",
+   "sexo": "hembra",
+   "orden": 2,
+   "es_principal": 0,
+   "ruta_relativa": "especies/1/imagenes/hembra/7-v1-635390df68067783.jpg",
+   "activo": 1
+  },
+  {
+   "id_especie": 1,
+   "tipo_imagen": "ficha",
+   "sexo": "macho",
+   "orden": 3,
+   "es_principal": 0,
+   "ruta_relativa": "especies/1/imagenes/macho/5-v1-c8eb07acbb5dc32f.jpg",
+   "activo": 1
+  },
+  {
+   "id_especie": 1,
+   "tipo_imagen": "ficha",
+   "sexo": "hembra",
+   "orden": 3,
+   "es_principal": 0,
+   "ruta_relativa": "especies/1/imagenes/hembra/8-v1-a30e0af6b25a019a.jpg",
+   "activo": 1
+  },
+  {
+   "id_especie": 2,
+   "tipo_imagen": "icono",
+   "sexo": "no_especificado",
+   "orden": 1,
+   "es_principal": 1,
+   "ruta_relativa": "especies/2/iconos/22-v1-22de796ef1828e1f.png",
+   "activo": 1
+  },
+  {
+   "id_especie": 2,
+   "tipo_imagen": "ficha",
+   "sexo": "macho",
+   "orden": 1,
+   "es_principal": 0,
+   "ruta_relativa": "especies/2/imagenes/macho/9-v1-76cdfd937f8aae62.jpg",
+   "activo": 1
+  },
+  {
+   "id_especie": 2,
+   "tipo_imagen": "ficha",
+   "sexo": "hembra",
+   "orden": 1,
+   "es_principal": 0,
+   "ruta_relativa": "especies/2/imagenes/hembra/10-v1-cd59b139f14da54b.jpg",
+   "activo": 1
+  },
+  {
+   "id_especie": 3,
+   "tipo_imagen": "icono",
+   "sexo": "no_especificado",
+   "orden": 1,
+   "es_principal": 1,
+   "ruta_relativa": "especies/3/iconos/23-v1-f9308ba28242ce7d.png",
+   "activo": 1
+  },
+  {
+   "id_especie": 3,
+   "tipo_imagen": "ficha",
+   "sexo": "macho",
+   "orden": 1,
+   "es_principal": 0,
+   "ruta_relativa": "especies/3/imagenes/macho/11-v1-5b518c549f6c1c53.jpg",
+   "activo": 1
+  },
+  {
+   "id_especie": 3,
+   "tipo_imagen": "ficha",
+   "sexo": "hembra",
+   "orden": 1,
+   "es_principal": 0,
+   "ruta_relativa": "especies/3/imagenes/hembra/12-v1-fc8a2ef6c34def2b.jpg",
+   "activo": 1
+  },
+  {
+   "id_especie": 4,
+   "tipo_imagen": "icono",
+   "sexo": "no_especificado",
+   "orden": 1,
+   "es_principal": 1,
+   "ruta_relativa": "especies/4/iconos/24-v1-4dc7db6d4b0f47d7.png",
+   "activo": 1
+  },
+  {
+   "id_especie": 4,
+   "tipo_imagen": "ficha",
+   "sexo": "macho",
+   "orden": 1,
+   "es_principal": 0,
+   "ruta_relativa": "especies/4/imagenes/macho/13-v1-c1e775f2e9f4a45a.jpg",
+   "activo": 1
+  },
+  {
+   "id_especie": 4,
+   "tipo_imagen": "ficha",
+   "sexo": "hembra",
+   "orden": 1,
+   "es_principal": 0,
+   "ruta_relativa": "especies/4/imagenes/hembra/14-v1-ca96a19817f70669.jpg",
+   "activo": 1
+  },
+  {
+   "id_especie": 5,
+   "tipo_imagen": "icono",
+   "sexo": "no_especificado",
+   "orden": 1,
+   "es_principal": 1,
+   "ruta_relativa": "especies/5/iconos/20-v1-a2c41dd0814851ce.png",
+   "activo": 1
+  },
+  {
+   "id_especie": 6,
+   "tipo_imagen": "icono",
+   "sexo": "no_especificado",
+   "orden": 1,
+   "es_principal": 1,
+   "ruta_relativa": "especies/6/iconos/25-v1-112081667c79ffcc.png",
+   "activo": 1
+  },
+  {
+   "id_especie": 7,
+   "tipo_imagen": "icono",
+   "sexo": "no_especificado",
+   "orden": 1,
+   "es_principal": 1,
+   "ruta_relativa": "especies/7/iconos/26-v1-217a1b0bc5fc1e7a.png",
+   "activo": 1
+  },
+  {
+   "id_especie": 8,
+   "tipo_imagen": "icono",
+   "sexo": "no_especificado",
+   "orden": 1,
+   "es_principal": 1,
+   "ruta_relativa": "especies/8/iconos/16-v1-e48098b0ca43da39.png",
+   "activo": 1
+  },
+  {
+   "id_especie": 9,
+   "tipo_imagen": "icono",
+   "sexo": "no_especificado",
+   "orden": 1,
+   "es_principal": 1,
+   "ruta_relativa": "especies/9/iconos/19-v1-df95a27097a07ad3.png",
+   "activo": 1
+  },
+  {
+   "id_especie": 10,
+   "tipo_imagen": "icono",
+   "sexo": "no_especificado",
+   "orden": 1,
+   "es_principal": 1,
+   "ruta_relativa": "especies/10/iconos/27-v1-4c99d3801935954e.png",
+   "activo": 1
+  },
+  {
+   "id_especie": 11,
+   "tipo_imagen": "icono",
+   "sexo": "no_especificado",
+   "orden": 1,
+   "es_principal": 1,
+   "ruta_relativa": "especies/11/iconos/18-v1-fe7f4d5c9a1a8795.png",
+   "activo": 1
+  },
+  {
+   "id_especie": 12,
+   "tipo_imagen": "icono",
+   "sexo": "no_especificado",
+   "orden": 1,
+   "es_principal": 1,
+   "ruta_relativa": "especies/12/iconos/28-v1-410c02215f03dad9.png",
+   "activo": 1
+  },
+  {
+   "id_especie": 13,
+   "tipo_imagen": "icono",
+   "sexo": "no_especificado",
+   "orden": 1,
+   "es_principal": 1,
+   "ruta_relativa": "especies/13/iconos/30-v1-5e77be9048adfb13.png",
+   "activo": 1
+  },
+  {
+   "id_especie": 14,
+   "tipo_imagen": "icono",
+   "sexo": "no_especificado",
+   "orden": 1,
+   "es_principal": 1,
+   "ruta_relativa": "especies/14/iconos/29-v1-8c10bc5fd9587cf7.png",
+   "activo": 1
+  },
+  {
+   "id_especie": 15,
+   "tipo_imagen": "icono",
+   "sexo": "no_especificado",
+   "orden": 1,
+   "es_principal": 1,
+   "ruta_relativa": "especies/15/iconos/17-v1-539aa26262d3ffff.png",
+   "activo": 1
+  },
+  {
+   "id_especie": 16,
+   "tipo_imagen": "icono",
+   "sexo": "no_especificado",
+   "orden": 1,
+   "es_principal": 1,
+   "ruta_relativa": "especies/16/iconos/58-v1-8acf70b695315040.png",
+   "activo": 1
+  },
+  {
+   "id_especie": 17,
+   "tipo_imagen": "icono",
+   "sexo": "no_especificado",
+   "orden": 1,
+   "es_principal": 1,
+   "ruta_relativa": "especies/17/iconos/63-v1-8acf70b695315040.png",
+   "activo": 1
+  }
+ ]
+}

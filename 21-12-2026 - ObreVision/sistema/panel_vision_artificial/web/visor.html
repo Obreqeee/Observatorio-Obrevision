@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>ObreVision IA | Exploración</title>
+  <link rel="stylesheet" href="/visor.css">
+</head>
+<body>
+  <main class="app" id="app">
+    <div class="ambiente ambiente-a"></div><div class="ambiente ambiente-b"></div>
+    <div class="stage" id="stage" aria-label="Visor de aves">
+      <img id="imagen" draggable="false" alt="Video analizado en directo">
+      <div id="sinVideo" class="sin-video" role="status"><span class="espera-senal"></span><strong>Esperando señal de video</strong><span id="detalleSenal">Preparando el visor…</span></div>
+      <div id="boxes" class="boxes" aria-live="off"></div>
+      <div id="reticula" class="reticula" aria-hidden="true"><div class="objetivo-interior"></div></div>
+      <div class="cabecera">
+        <div class="marca"><span class="marca-logo">✦</span><div><span class="marca-top">OBREVISION</span><strong>OBSERVATORIO IA</strong></div></div>
+        <div id="modo" class="modo">Escaneo con cursor</div>
+        <button class="boton circulo" id="pantallaCompleta" title="Pantalla completa">⛶</button>
+        <button class="boton salir" id="salir">Salir <span>×</span></button>
+      </div>
+      <div id="alertas" class="alertas" role="status" aria-live="polite"></div>
+      <div id="celebracion" class="celebracion" aria-hidden="true"></div>
+      <div class="panelInferior">
+        <div class="indicador"><span class="punto"></span><span id="estadoSistema">Analizando el video con YOLO</span></div>
+        <div id="ayuda" class="ayuda">Mantén clic izquierdo sobre un ave · Rueda: zoom · Arrastra con clic derecho</div>
+        <div id="fps" class="fps" title="FPS de captura y del visor">Video -- · Visor -- FPS</div>
+        <div id="zoom" class="zoom">1.00×</div>
+      </div>
+      <div id="error" class="error" hidden></div>
+    </div>
+  </main>
+  <script src="/visor.js" defer></script>
+</body>
+</html>

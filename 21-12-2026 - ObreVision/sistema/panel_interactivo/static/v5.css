@@ -1,0 +1,60 @@
+/* V5 · second approved mockup, responsive kiosk layout and economical rendering. */
+.brand { gap:clamp(8px,1vw,18px); min-width:0; }
+.brand-obrevision { width:clamp(145px,14vw,238px); height:clamp(50px,7.1vh,72px); object-fit:contain; }
+.brand-colbun { width:clamp(100px,9.4vw,151px); }
+@media(max-width:1280px){.brand-obrevision{width:clamp(112px,12vw,168px);height:53px}.brand-colbun{width:104px}.topbar{gap:10px}}
+@media(max-width:750px){.brand-obrevision{display:block;width:95px;height:43px}.brand-colbun{width:70px}.brand-divider{display:block;height:24px}.brand{gap:5px}.search-shell{min-width:55px}}
+/* Wide, shallow panel: use the available horizontal space instead of stretching four cards vertically. */
+.detail-backdrop{padding:clamp(8px,1.5vw,24px);background:#123b5159;border-radius:20px}
+.detail-backdrop .museum-detail{width:min(1600px,98%);max-width:100%;height:auto;max-height:100%;min-height:0;border:1px solid #d7e9ee;border-radius:clamp(20px,2.5vw,38px);padding:clamp(14px,1.7vw,30px);background:linear-gradient(145deg,#fff 5%,#f3fafc 72%);box-shadow:0 16px 40px #12394b36;overflow:auto;scrollbar-width:thin;scrollbar-color:#a9cfdf transparent;}
+.detail-backdrop .detail-head{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-start;gap:clamp(12px,1.5vw,24px);min-height:clamp(80px,10vh,120px);padding:0 0 15px;margin:0 0 clamp(12px,1.5vw,24px);border-bottom:1px solid #d8e9ed;}
+.detail-backdrop .detail-head::before{content:'';position:absolute;inset:0 55px 0 31%;z-index:-1;background:url('/assets/detail-header-v5.svg') right bottom/contain no-repeat;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 25%)}
+.detail-habitat-icon{width:clamp(56px,6vw,90px);height:clamp(56px,6vw,90px);display:grid;place-items:center;flex:none;border-radius:50%;background:linear-gradient(145deg,#e3f8fc,#b8e2ef);border:1px solid #b8dbe6;color:#086786;box-shadow:0 2px 0 #c4dfe6;}
+.detail-habitat-icon .ico{width:53%;height:53%;}
+.detail-backdrop .detail-titles{flex:1;min-width:0;}
+.detail-backdrop .detail-head .eyebrow{font-size:.69rem;letter-spacing:.075em;}
+.detail-backdrop .detail-title{font-size:clamp(1.65rem,2.65vw,2.9rem);letter-spacing:-.035em;line-height:1.08;overflow-wrap:anywhere;margin:4px 0 0;}
+.detail-backdrop .detail-sub{font-size:clamp(.9rem,1.25vw,1.2rem);margin-top:6px;color:#486c7e;}
+.detail-backdrop .close-btn{margin-left:auto;align-self:center;border-radius:50%;width:48px;height:48px;background:#fff;border:1px solid #c6e3ef;box-shadow:0 2px 5px #15597b13;}
+.detail-backdrop .detail-body{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(14px,1.5vw,24px);align-items:start;overflow:visible;min-height:0;flex:none;}
+.detail-backdrop .detail-gallery{min-width:0;display:flex;flex-direction:column;gap:8px;background:#edf8fa;border:1px solid #d2e9ee;border-radius:24px;padding:clamp(9px,1vw,16px);overflow:visible;}
+.detail-backdrop .gallery-heading{margin:0 3px;font-size:.85rem;}
+.detail-backdrop .detail-photo{position:relative;flex:none;height:clamp(205px,33vh,400px);min-height:0;max-height:none;border-radius:17px;background:#e0f1f2;overflow:hidden;}
+.detail-backdrop .detail-photo img{position:absolute;inset:0;margin:auto;width:100%;height:100%;object-fit:contain;filter:none;}
+.detail-backdrop .detail-photo img.hero-illustration{width:92%;height:92%;padding:0;object-fit:contain;}
+.detail-backdrop .photo-arrow{border-radius:50%;width:44px;height:44px;min-width:44px;background:#fffffff5;color:#086587;border:1px solid #d3e8ed;box-shadow:0 2px 5px #123b5120;}
+.detail-backdrop .photo-count{border-radius:999px;background:#fffffff0;color:#123b51;font-weight:800;}
+.detail-backdrop .detail-thumbs{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding:3px 3px 4px;scrollbar-width:thin;scrollbar-color:#b5dbe4 transparent;}
+.detail-backdrop .thumb{flex:0 0 clamp(58px,5.4vw,90px);height:clamp(44px,6.2vh,65px);border-radius:11px;padding:3px;border:2px solid transparent;background:#e3f1f3;}
+.detail-backdrop .thumb.active{border-color:#087da4;background:#fff;}
+.detail-backdrop .thumb img{width:100%;height:100%;object-fit:cover;border-radius:7px;}
+.detail-backdrop .detail-caption,.detail-backdrop .gallery-note{font-size:.73rem;margin:0 3px;line-height:1.3;}
+.detail-backdrop .detail-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;align-items:stretch;align-content:start;gap:clamp(10px,1vw,17px);overflow:visible;min-height:0;}
+.detail-backdrop .fact-card{position:relative;isolation:isolate;overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 27%,#fff);border-left-width:1px;border-radius:22px;background:var(--soft);min-height:clamp(150px,19vh,222px);padding:clamp(13px,1.4vw,22px);justify-content:flex-start;box-shadow:none;}
+.detail-backdrop .fact-card::after{content:'';position:absolute;z-index:-1;right:3px;bottom:0;width:clamp(65px,8vw,125px);height:clamp(60px,9vh,100px);opacity:.24;background:var(--fact-art) right bottom/contain no-repeat;pointer-events:none;}
+.detail-backdrop [data-fact=features]{--fact-art:url('/assets/fact-features-v5.svg')}
+.detail-backdrop [data-fact=food]{--fact-art:url('/assets/fact-food-v5.svg')}
+.detail-backdrop [data-fact=where]{--fact-art:url('/assets/fact-where-v5.svg')}
+.detail-backdrop [data-fact=curiosity]{--fact-art:url('/assets/fact-curiosity-v5.svg')}
+.detail-backdrop .fact-card .fact-title{font-size:clamp(1rem,1.38vw,1.4rem);line-height:1.15;gap:11px;margin-bottom:10px;color:#12394e;}
+.detail-backdrop .fact-icon{width:clamp(35px,3.2vw,48px);height:clamp(35px,3.2vw,48px);border-radius:14px;display:grid;place-items:center;background:var(--accent);color:white;box-shadow:none;}
+.detail-backdrop .fact-icon .ico{width:60%;height:60%;}
+.detail-backdrop .fact-card p{font-size:clamp(.9rem,1.1vw,1.09rem);line-height:1.45;color:#153b50;max-width:100%;margin:0;overflow-wrap:anywhere;}
+.detail-backdrop .detail-actions{margin-top:clamp(13px,1.4vw,22px);padding-top:clamp(10px,1.2vw,18px);border-top:1px solid #cee4e9;display:flex;flex-wrap:wrap;gap:12px;}
+.detail-backdrop .detail-actions button{min-height:48px;border-radius:999px;padding-inline:22px;}
+.detail-backdrop .detail-actions .primary-btn{background:linear-gradient(180deg,#82bd37,#55a52e);border-color:#68aa32;color:#fff;box-shadow:0 3px 0 #438326;}
+.detail-backdrop .detail-actions .secondary-btn{background:#fff;border:1px solid #c5e1ed;box-shadow:0 2px 0 #d8eaf0;}
+@media(max-height:750px){.detail-backdrop .detail-head{min-height:68px;padding-bottom:9px;margin-bottom:12px}.detail-backdrop .detail-photo{height:clamp(175px,31vh,265px)}.detail-backdrop .fact-card{min-height:130px;padding:11px 13px}.detail-backdrop .fact-card .fact-title{margin-bottom:6px}.detail-backdrop .detail-actions{margin-top:12px;padding-top:10px}.detail-backdrop .detail-actions button{min-height:44px}}
+@media(max-width:1100px){.detail-backdrop .detail-body{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.detail-backdrop .fact-card{min-height:0}.detail-backdrop .fact-card::after{opacity:.14}}
+@media(max-width:850px){.detail-backdrop .detail-body{grid-template-columns:1fr}.detail-backdrop .detail-photo{height:clamp(200px,37vh,360px)}.detail-backdrop .detail-info{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-backdrop .detail-head::before{opacity:.5}}
+@media(max-width:560px){.detail-backdrop .detail-info{grid-template-columns:1fr}.detail-backdrop .detail-habitat-icon{display:none}.detail-backdrop .detail-head::before{display:none}.detail-backdrop .detail-actions button{flex:1}}
+html:is([data-text=l],[data-text=xl]) .detail-backdrop .detail-body,html:is([data-text=l],[data-text=xl]) .detail-backdrop .detail-info{grid-template-columns:1fr;}
+html:is([data-text=l],[data-text=xl]) .detail-backdrop .fact-card p{font-size:1rem;}
+/* Performance: retain motion on the visible catalogue only, remove live image filters and expensive blurs. */
+.scene-heading,.content-info .group-title,.modal-backdrop,.access-panel,.exit-backdrop{backdrop-filter:none;-webkit-backdrop-filter:none;}
+.scene-heading{background:#f8fcf5ef;}
+.catalog-scroll .bird-card .bird-art img,.catalog-scroll .bird-card:hover .bird-art img{filter:none;transition:none;}
+.catalog-scroll .bird-grid:not([data-current]) .bird-art img,.detail-open .catalog-scroll .bird-art img,.detail-open .catalog-guide img,.idle-shell .catalog-scroll .bird-art img{animation-play-state:paused!important;will-change:auto!important;}
+.detail-open .scene :is(.wheel-mini,.play-glyph .ico,.catalog-nav),.idle-shell .scene :is(.wheel-mini,.play-glyph .ico,.catalog-nav){animation-play-state:paused!important;}
+.ov-hidden *, .ov-hidden *::before,.ov-hidden *::after{animation-play-state:paused!important;}
+html.ov-liviano .detail-backdrop .fact-card::after,html.ov-liviano .detail-backdrop .detail-head::before{display:none;}

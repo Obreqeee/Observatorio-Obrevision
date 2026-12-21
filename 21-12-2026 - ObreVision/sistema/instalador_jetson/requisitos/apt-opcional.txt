@@ -1,0 +1,4 @@
+# Se instalan si existen en los repositorios (no detienen la instalación).
+python3-libnvinfer python3-libnvinfer-dev
+fonts-montserrat
+nvidia-l4t-jetson-multimedia-api

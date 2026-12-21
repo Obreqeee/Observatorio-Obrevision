@@ -1,0 +1,65 @@
+/* V4 · calm transitions and compact, responsive species cards. */
+.landscape-next {
+  position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(180deg,#e8f8fb7d 0%,#f5fcfa21 45%,#faf4d914 100%) center/cover,
+    var(--next-landscape) center/cover no-repeat;
+}
+/* A real geometrical chevron, independent of system fonts. */
+.language-wrap #langBtn { display:flex; align-items:center; justify-content:center; gap:9px; }
+.lang-chevron { width:8px; height:8px; border-right:2px solid currentColor; border-bottom:2px solid currentColor;
+  transform:translateY(-2px) rotate(45deg); flex:none; margin:0 3px 0 1px;
+  transition:transform .2s ease; }
+#langBtn[aria-expanded=true] .lang-chevron { transform:translateY(2px) rotate(225deg); }
+/* Native scrolling handles touch; mouse paging retains the existing buttons and drag. */
+.catalog-scroll { scroll-snap-type:x mandatory; overscroll-behavior-x:contain; }
+/* The backdrop keeps the original content-area bounds; the panel no longer fills them. */
+.detail-backdrop { align-items:center; justify-content:center; padding:clamp(10px,2vw,30px);
+  background:#103b5152; border-radius:22px; }
+.detail-backdrop .museum-detail { width:min(1260px,100%); max-width:100%; height:auto; max-height:100%;
+  min-height:0; padding:clamp(16px,1.7vw,28px); border-radius:26px; border:1px solid #d2e5eb;
+  background:#f8fcfd; box-shadow:0 18px 48px #12394b40; overflow:auto;
+  animation:detailCardIn .25s cubic-bezier(.22,.75,.22,1) both; }
+.detail-backdrop.is-closing .museum-detail { animation:detailCardOut .24s ease-in both; }
+@keyframes detailCardIn { from{opacity:0;transform:translateY(10px) scale(.985)} to{opacity:1;transform:none} }
+@keyframes detailCardOut { from{opacity:1;transform:none} to{opacity:0;transform:translateY(8px) scale(.985)} }
+.detail-backdrop .detail-head { gap:16px; margin-bottom:18px; padding-bottom:15px; }
+.detail-backdrop .detail-title { font-size:clamp(1.65rem,2.4vw,2.45rem); line-height:1.1; margin:5px 0 0; }
+.detail-backdrop .detail-sub { margin-top:5px; }
+.detail-backdrop .close-btn { flex:none; min-width:46px; min-height:46px; }
+.detail-backdrop .detail-body { flex:none; grid-template-columns:minmax(0, .95fr) minmax(0,1.05fr); gap:clamp(16px,2vw,28px); align-items:stretch; overflow:visible; }
+.detail-backdrop .detail-gallery { border:1px solid #d7e7eb; background:#fff; padding:14px; border-radius:20px; gap:10px; min-width:0; }
+.detail-backdrop .detail-photo { height:clamp(210px,34vh,380px); border-radius:15px; background:linear-gradient(145deg,#dcf2f3,#eef8f5); }
+.detail-backdrop .detail-photo .hero-illustration { width:95%; height:95%; padding:5px; }
+.detail-backdrop .detail-info { display:grid; grid-template-columns:1fr; grid-auto-rows:minmax(min-content,1fr); gap:12px; align-content:stretch; }
+.detail-backdrop .fact-card { padding:14px 16px; border-radius:16px; border-left:4px solid var(--accent); justify-content:flex-start; }
+.detail-backdrop .fact-card .fact-title { font-size:1rem; gap:9px; margin-bottom:7px; }
+.detail-backdrop .fact-card p { font-size:.92rem; line-height:1.5; overflow-wrap:anywhere; }
+.detail-backdrop .detail-actions { flex:none; border-top:1px solid #d7e7eb; padding-top:15px; margin-top:18px; gap:10px; }
+.detail-backdrop .detail-actions button { min-height:48px; }
+@media(min-width:1550px) and (min-height:720px) {
+  html:not([data-text=l]):not([data-text=xl]) .detail-backdrop .detail-info { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-height:720px) {
+  .detail-backdrop { padding:9px; }
+  .detail-backdrop .museum-detail { padding:14px; }
+  .detail-backdrop .detail-head { margin-bottom:12px; padding-bottom:10px; }
+  .detail-backdrop .detail-photo { height:clamp(170px,32vh,290px); }
+  .detail-backdrop .fact-card { padding:10px 12px; }
+  .detail-backdrop .detail-info { gap:8px; }
+  .detail-backdrop .detail-actions { margin-top:12px; padding-top:10px; }
+}
+@media(max-width:900px) {
+  .detail-backdrop .detail-body { grid-template-columns:1fr; }
+  .detail-backdrop .detail-info { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:560px) {
+  .detail-backdrop .detail-info { grid-template-columns:1fr; }
+  .detail-backdrop .detail-actions { justify-content:stretch; }
+  .detail-backdrop .detail-actions button { flex:1 1 auto; }
+}
+html:is([data-text=l],[data-text=xl]) .detail-backdrop .detail-body { grid-template-columns:1fr; overflow:visible; }
+html:is([data-text=l],[data-text=xl]) .detail-backdrop .detail-info { grid-template-columns:1fr; }
+html:is(.reduce-motion,.ov-liviano) .detail-backdrop .museum-detail,html:is(.reduce-motion,.ov-liviano) .detail-backdrop.is-closing .museum-detail { animation:none!important; }
+@media(prefers-reduced-motion:reduce) { .detail-backdrop .museum-detail,.detail-backdrop.is-closing .museum-detail{animation:none!important} .lang-chevron{transition:none} }
+/* Override the V3 touch-action:none rule so native touch momentum actually runs. */
+#catalogScroll { touch-action:pan-x; }

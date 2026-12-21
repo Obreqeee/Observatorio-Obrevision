@@ -1,0 +1,52 @@
+/* Refugio de Quibar (asistente IA) dentro del panel: casita del catálogo y escena a pantalla completa. */
+
+/* Casita en la esquina inferior derecha del catálogo (reemplaza a Quibar hablando). */
+.catalog-guide.refugio-guia{pointer-events:none;height:auto;max-width:none}
+.refugio-entrada{pointer-events:auto;position:relative;display:block;width:150px;height:150px;padding:0;margin:0;border:0;background:none;
+  cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent;transition:transform .18s ease-out;transform-origin:50% 80%}
+.refugio-entrada img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;
+  filter:drop-shadow(0 6px 10px rgba(16,45,40,.28))}
+.refugio-entrada:active{transform:scale(.94)}
+.refugio-entrada:focus-visible{outline:3px solid #f5c242;outline-offset:4px}
+.refugio-entrada .refugio-humo{position:absolute;left:66%;top:-2%;width:14%;height:20%;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,255,255,0) 70%);opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  html:not(.ov-liviano):not(.reduce-motion) .refugio-entrada{animation:refugio-flota 4.5s ease-in-out infinite}
+  html:not(.ov-liviano):not(.reduce-motion) .refugio-entrada .refugio-humo{animation:refugio-humo 3.2s ease-out infinite}
+}
+@keyframes refugio-flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes refugio-humo{0%{opacity:0;transform:translateY(8px) scale(.6)}30%{opacity:.7}100%{opacity:0;transform:translateY(-22px) scale(1.25)}}
+.detail-open .refugio-entrada,.detail-open .refugio-entrada .refugio-humo{animation-play-state:paused!important}
+@media (max-height:740px){.refugio-entrada{width:112px;height:112px}}
+
+/* Salida de las barras: la superior sube y la lateral se va a la izquierda. */
+#app .topbar,#app .sidebar,#app .main{transition:transform .42s cubic-bezier(.4,0,.2,1),opacity .32s ease}
+html.refugio-abriendo #app .topbar,html.refugio-abierto #app .topbar{transform:translateY(-115%);opacity:0}
+html.refugio-abriendo #app .sidebar,html.refugio-abierto #app .sidebar{transform:translateX(-115%);opacity:0}
+html.refugio-abriendo #app .main,html.refugio-abierto #app .main{transform:scale(.97);opacity:0}
+html.refugio-abierto #app{pointer-events:none}
+
+/* Escena del refugio a pantalla completa. */
+.refugio-ia{position:fixed;inset:0;z-index:2147483000;background:#1d2a24;opacity:0;visibility:hidden;
+  transition:opacity .38s ease,visibility 0s linear .38s}
+html.refugio-abierto .refugio-ia{opacity:1;visibility:visible;transition:opacity .38s ease .12s,visibility 0s}
+.refugio-ia iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#1d2a24;opacity:0;transition:opacity .35s ease}
+.refugio-ia.listo iframe{opacity:1}
+.refugio-ia-cargando{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  color:#fdf6e3;font-weight:700;font-size:clamp(18px,1.4vw,26px);text-align:center;padding:24px;transition:opacity .3s ease}
+.refugio-ia.listo .refugio-ia-cargando{opacity:0;pointer-events:none}
+.refugio-ia-cargando img{width:min(32vh,260px);height:auto}
+@media (prefers-reduced-motion:no-preference){
+  html:not(.ov-liviano) .refugio-ia:not(.listo) .refugio-ia-cargando img{animation:refugio-flota 2.4s ease-in-out infinite}
+}
+.refugio-ia-cargando small{font-weight:500;font-size:.75em;opacity:.8;max-width:34ch}
+.refugio-ia-cargando button{margin-top:6px;font:inherit;font-size:.8em;padding:12px 26px;border-radius:999px;border:0;
+  background:#f5c242;color:#3b2a06;cursor:pointer}
+.refugio-ia-cargando button[hidden]{display:none}
+html.refugio-abriendo #offline-banner,html.refugio-abierto #offline-banner{opacity:0;transition:opacity .2s}
+
+/* Modern interpretation-centre emblem, no chimney effect. */
+.refugio-entrada {width:152px;height:132px;border-radius:22px;}
+.refugio-entrada img {filter:drop-shadow(0 3px 5px rgba(16,45,40,.22));}
+.refugio-entrada .refugio-humo {display:none;}
+@media(max-height:740px){.refugio-entrada{width:116px;height:100px;}}

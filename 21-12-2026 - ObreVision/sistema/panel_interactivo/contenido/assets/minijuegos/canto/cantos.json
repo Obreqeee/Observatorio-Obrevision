@@ -1,0 +1,5 @@
+{
+  "_formato": "Opcional. Cantos para especies nuevas o para reemplazar uno existente: \"id_especie\": \"archivo.mp3\". También se escuchan en la ficha de la especie.",
+  "_ejemplo": { "16": "nueva_especie.mp3" },
+  "cantos": {}
+}

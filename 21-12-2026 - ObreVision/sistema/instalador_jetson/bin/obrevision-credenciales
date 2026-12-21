@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Reconfigura a mano el perfil MySQL (o el PIN) del panel o del visor:  obrevision-credenciales panel|visor
+set -euo pipefail
+HOME_OBV="${OBREVISION_HOME:-/opt/obrevision}"
+[[ $EUID -ne 0 ]] || { echo "Ejecútalo con tu usuario, no con sudo."; exit 1; }
+case "${1:-}" in
+  panel|interactivo) cd "$HOME_OBV/app/panel_interactivo" && exec .venv/bin/python -m app.secure_config interactivo ;;
+  visor|vision) cd "$HOME_OBV/app/panel_vision_artificial" && exec .venv/bin/python secure_config.py vision ;;
+  *) echo "Uso: obrevision-credenciales panel|visor"; exit 2 ;;
+esac

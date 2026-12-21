@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# ObreVision · exporta best.pt a TensorRT FP16 (960 px) en esta Jetson. Tarda 10-25 minutos.
+# Los motores TensorRT no son portables: se generan en el mismo equipo y versión de TensorRT.
+set -uo pipefail
+HOME_OBV="${OBREVISION_HOME:-/opt/obrevision}"
+APP="$HOME_OBV/app/panel_vision_artificial"
+PY="$APP/.venv/bin/python"
+[[ $EUID -ne 0 ]] || { echo "Ejecútalo con tu usuario (sin sudo)."; exit 1; }
+cd "$APP" || exit 1
+"$PY" -c 'import tensorrt' 2>/dev/null || { echo "Falta TensorRT de JetPack (sudo apt install python3-libnvinfer) y reinstala."; exit 1; }
+"$PY" -c 'import torch,sys; sys.exit(0 if torch.cuda.is_available() else 1)' || { echo "PyTorch no ve la GPU: no se puede exportar."; exit 1; }
+echo "Exportando a TensorRT FP16 (no cierres esta ventana)..."
+export YOLO_AUTOINSTALL=false YOLO_OFFLINE=true
+if ! "$PY" - <<'PYEOF'
+import shutil, sys
+from pathlib import Path
+from ultralytics import YOLO
+m = Path('assets/models/best.pt')
+for simplificar in (True, False):
+    try:
+        salida = YOLO(str(m)).export(format='engine', half=True, imgsz=960, device=0, workspace=2,
+                                     simplify=simplificar, verbose=False)
+        break
+    except Exception as exc:  # noqa: BLE001
+        print('Intento', 'con' if simplificar else 'sin', 'simplificar falló:', type(exc).__name__, str(exc)[:200])
+else:
+    sys.exit(1)
+salida = Path(salida)
+if salida.resolve() != (m.parent / 'best.engine').resolve():
+    shutil.move(str(salida), m.parent / 'best.engine')
+import tensorrt
+(m.parent / 'best.engine.trt').write_text(tensorrt.__version__)
+print('Motor listo:', m.parent / 'best.engine', 'TensorRT', tensorrt.__version__)
+PYEOF
+then
+  echo "La exportación falló: el visor seguirá con best.pt (PyTorch CUDA)."; exit 1
+fi
+rm -f "$APP/assets/models/best.onnx"

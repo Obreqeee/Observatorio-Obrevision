@@ -1,0 +1,352 @@
+/* ObreVision 3.3 · Accesibilidad.
+ * El texto crece por niveles (data-text = s | m | l | xl). En vez de escalar la interfaz
+ * completa, cada nivel reorganiza la composición: menos columnas, textos que pueden
+ * ocupar dos líneas y controles que pasan abajo cuando no caben al lado.
+ */
+
+/* ---------- Respuestas que no dependen solo del color ---------- */
+.game-option .mg-mark,
+.game-option .opt-mark {
+  font-weight: 900;
+  margin-right: 6px;
+}
+.game-option.wrong {
+  border-style: dashed;
+}
+
+/* ---------- Tamaño de texto: nivel m (125 %) ---------- */
+html[data-text="m"] .bird-nameplate b,
+html[data-text="l"] .bird-nameplate b,
+html[data-text="xl"] .bird-nameplate b {
+  font-size: 1rem;
+  white-space: normal;
+  line-height: 1.15;
+}
+html[data-text="m"] .bird-nameplate i,
+html[data-text="l"] .bird-nameplate i,
+html[data-text="xl"] .bird-nameplate i {
+  font-size: 0.8rem;
+  white-space: normal;
+}
+html:is([data-text="m"], [data-text="l"], [data-text="xl"]) .scene-header {
+  flex-wrap: wrap;
+  row-gap: 10px;
+}
+html:is([data-text="m"], [data-text="l"], [data-text="xl"]) .scene-buttons {
+  flex-wrap: wrap;
+}
+html:is([data-text="m"], [data-text="l"], [data-text="xl"]) .big-action,
+html:is([data-text="m"], [data-text="l"], [data-text="xl"]) .scene-buttons .big-action {
+  height: auto;
+  min-height: 64px;
+  max-width: none;
+  min-width: 0;
+  white-space: normal;
+  padding: 8px 16px;
+}
+html:is([data-text="m"], [data-text="l"], [data-text="xl"]) .surprise-action strong,
+html:is([data-text="m"], [data-text="l"], [data-text="xl"]) .surprise-action small {
+  white-space: nowrap;
+}
+html:is([data-text="m"], [data-text="l"], [data-text="xl"]) .scene-heading {
+  max-width: min(100%, 720px);
+}
+html:is([data-text="m"], [data-text="l"], [data-text="xl"]) #searchHint {
+  display: none;
+}
+html:is([data-text="m"], [data-text="l"], [data-text="xl"]) .game-tile p {
+  font-size: 0.9rem;
+}
+
+/* ---------- Nivel l (150 %) y xl (175–200 %) ---------- */
+html:is([data-text="l"], [data-text="xl"]) .topbar {
+  height: auto;
+  min-height: 83px;
+  flex-basis: auto;
+  padding-block: 8px;
+  gap: 14px;
+}
+html:is([data-text="l"], [data-text="xl"]) .brand {
+  min-width: 0;
+}
+html:is([data-text="l"], [data-text="xl"]) .brand-divider,
+html:is([data-text="l"], [data-text="xl"]) .brand-obrevision {
+  display: none;
+}
+html:is([data-text="l"], [data-text="xl"]) .search-shell {
+  height: auto;
+  min-height: 51px;
+}
+html:is([data-text="l"], [data-text="xl"]) .content-info {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+html:is([data-text="l"], [data-text="xl"]) .bird-art img {
+  max-height: 210px;
+}
+html:is([data-text="l"], [data-text="xl"]) .bird-nameplate {
+  width: min(98%, 420px);
+}
+html:is([data-text="l"], [data-text="xl"]) .scene {
+  overflow-y: auto;
+}
+html:is([data-text="l"], [data-text="xl"]) .games-landing {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+html:is([data-text="l"], [data-text="xl"]) .game-options {
+  grid-template-columns: 1fr;
+}
+html:is([data-text="l"], [data-text="xl"]) .game-board {
+  max-height: none;
+  overflow: visible;
+}
+html:is([data-text="l"], [data-text="xl"]) .mg-layout {
+  grid-template-columns: 1fr;
+}
+html:is([data-text="l"], [data-text="xl"]) .mg-scene {
+  width: min(100%, 980px);
+}
+html:is([data-text="l"], [data-text="xl"]) .mg-zoom-frame {
+  width: min(100%, 560px);
+}
+html:is([data-text="l"], [data-text="xl"]) .mg-pics {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+html:is([data-text="l"], [data-text="xl"]) .detail-body {
+  overflow-y: auto;
+}
+html:is([data-text="l"], [data-text="xl"]) .detail-dialog {
+  max-height: calc(100dvh - 30px);
+  overflow-y: auto;
+}
+html:is([data-text="l"], [data-text="xl"]) .roulette-dialog {
+  max-height: calc(100dvh - 30px);
+  overflow-y: auto;
+}
+html[data-text="xl"] .games-landing,
+html[data-text="xl"] .games-landing.challenge {
+  grid-template-columns: 1fr;
+}
+html[data-text="xl"] .head-btn span:not(.ico) {
+  display: none;
+}
+html[data-text="xl"] .head-btn {
+  padding-inline: 14px;
+}
+html[data-text="xl"] .detail-body {
+  grid-template-columns: 1fr !important;
+}
+html[data-text="xl"] .mg-reveal {
+  flex-direction: column;
+  text-align: center;
+}
+
+/* ---------- Ayuda para daltonismo ----------
+ * El filtro se aplica a contenedores de fotos e ilustraciones (no a la interfaz),
+ * así se conservan los filtros propios de los juegos, como la silueta.
+ */
+html[data-cvd="protan"] { --ob-cvd: url('/cvd-filters.svg#protan'); }
+html[data-cvd="deutan"] { --ob-cvd: url('/cvd-filters.svg#deutan'); }
+html[data-cvd="tritan"] { --ob-cvd: url('/cvd-filters.svg#tritan'); }
+html:is([data-cvd="protan"],[data-cvd="deutan"],[data-cvd="tritan"])
+ :is(.landscape,.bird-art,.detail-photo > img,.detail-thumbs img,.mystery-stage,.mg-media,.mg-pic-img,.mg-reveal img,.mg-met-bird img,.reel-card img,.recent-item img,.habitat-visual,.id-bird-img) { filter:var(--ob-cvd); }
+/* Only apply one correction when an image is already inside a filtered parent. */
+html:is([data-cvd="protan"],[data-cvd="deutan"],[data-cvd="tritan"]) .mg-media :is(.mg-pic-img,.mg-reveal img,.mg-met-bird img) { filter:none; }
+/* Paleta segura (Okabe–Ito): azul = correcto, naranja = incorrecto, siempre con ✓ / ✕. */
+html:not([data-cvd="none"]):is([data-cvd]) {
+  --green: #009e73;
+  --cyan: #0072b2;
+  --red: #d55e00;
+}
+html:not([data-cvd="none"])[data-cvd] :is(.game-option.correct, .mg-pic.correct, .id-option.correct) {
+  background: #dcecf8;
+  border-color: #0072b2;
+}
+html:not([data-cvd="none"])[data-cvd] :is(.game-option.wrong, .mg-pic.wrong) {
+  background: #fdebd9;
+  border-color: #d55e00;
+}
+html:not([data-cvd="none"])[data-cvd] .mg-mark.ok {
+  color: #0072b2;
+}
+html:not([data-cvd="none"])[data-cvd] .mg-mark.bad {
+  color: #d55e00;
+}
+html:not([data-cvd="none"])[data-cvd] .game-feedback {
+  background: #dcecf8;
+  color: #00466e;
+}
+html:not([data-cvd="none"])[data-cvd] .game-feedback.wrong {
+  background: #fdebd9;
+  color: #8a3b00;
+}
+html:not([data-cvd="none"])[data-cvd] .switch.on {
+  background: #0072b2;
+}
+html:not([data-cvd="none"])[data-cvd] .mg-found-ring.won {
+  box-shadow:
+    0 0 0 4px #0072b2,
+    0 0 26px #fff;
+}
+
+/* ---------- Panel de accesibilidad ---------- */
+.access-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 4px;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.access-row.column {
+  flex-direction: column;
+  align-items: stretch;
+}
+.access-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.access-label {
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+.access-row small {
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.35;
+}
+.access-row .switch {
+  flex: none;
+}
+.cvd-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.cvd-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid #d3e6ec;
+  background: #fff;
+  border-radius: 12px;
+  padding: 9px 10px;
+  font-weight: 800;
+  color: var(--ink);
+  text-align: left;
+}
+.cvd-option.active {
+  border-color: var(--blue);
+  background: #e9f3ff;
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+.cvd-option.active:after {
+  content: "✓";
+  margin-left: auto;
+  color: var(--blue);
+}
+.cvd-swatch {
+  width: 28px;
+  height: 16px;
+  border-radius: 5px;
+  flex: none;
+  border: 1px solid #0002;
+}
+.cvd-none {
+  background: linear-gradient(90deg, #d33 0 33%, #3a3 33% 66%, #33d 66%);
+}
+.cvd-protan {
+  background: linear-gradient(90deg, #d33 0 50%, #fff 50%);
+}
+.cvd-deutan {
+  background: linear-gradient(90deg, #3a3 0 50%, #fff 50%);
+}
+.cvd-tritan {
+  background: linear-gradient(90deg, #33d 0 50%, #fff 50%);
+}
+.access-test,
+.access-reset {
+  width: 100%;
+  justify-content: center;
+  margin-top: 6px;
+}
+.access-note .ico {
+  color: var(--blue);
+}
+html:is([data-text="l"], [data-text="xl"]) .access-panel {
+  width: min(560px, calc(100vw - 24px));
+  right: 12px;
+  top: 12px;
+  max-height: calc(100dvh - 24px);
+}
+
+/* ---------- Subtítulos de la narración al tocar (baja visión) ---------- */
+.voice-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 70;
+  width: min(980px, calc(100vw - 28px));
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px 10px 18px;
+  border-radius: 20px;
+  background: #0b2a3ff2;
+  color: #fff;
+  box-shadow: 0 12px 34px #04172466;
+}
+.voice-bar[hidden] {
+  display: none;
+}
+.voice-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffd02d;
+  flex: none;
+  box-shadow: 0 0 0 5px #ffd02d33;
+  animation: voicePulse 1.6s ease-in-out infinite;
+}
+.voice-bar p {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.3;
+  max-height: 2.6em;
+  overflow: hidden;
+}
+@keyframes voicePulse {
+  50% {
+    box-shadow: 0 0 0 10px #ffd02d10;
+  }
+}
+.reduce-motion .voice-dot {
+  animation: none;
+}
+.access-voice {
+  justify-content: center;
+  margin-top: 4px;
+}
+/* Con texto grande hay menos tarjetas por página: cada tarjeta usa todo su espacio
+   para que la ilustración también crezca junto con el nombre. */
+html:is([data-text="m"], [data-text="l"], [data-text="xl"]) .catalog-scroll .bird-card {
+  width: min(100%, 560px);
+  max-height: none;
+}
+html:is([data-text="m"], [data-text="l"], [data-text="xl"]) .catalog-scroll .bird-art img {
+  max-height: 100%;
+}
+html:is([data-text="m"], [data-text="l"], [data-text="xl"]) .catalog-scroll .bird-num {
+  font-size: 0.75rem;
+}
+html:is([data-text="l"], [data-text="xl"]) .mg-scene {
+  width: min(100%, calc((100dvh - 130px) * var(--ar, 1.333)));
+}

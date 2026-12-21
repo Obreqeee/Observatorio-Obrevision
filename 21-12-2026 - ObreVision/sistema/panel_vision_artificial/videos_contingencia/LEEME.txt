@@ -1,0 +1,12 @@
+VIDEOS DE CONTINGENCIA (RESPALDO)
+
+Pon aquí uno o más videos de aves (.mp4, .avi, .mkv, .mov, .m4v o .webm).
+
+Si la cámara (DVR/NVR/IP o teléfono/webcam) se desconecta, el visor reproduce estos
+videos en bucle, sin cortes, mientras reintenta la cámara cada 5 segundos. Al volver
+la señal, la imagen se funde de vuelta a la cámara.
+
+Mientras corre un video de respaldo el visor detecta y muestra las aves, pero NO guarda
+avistamientos ni imágenes en la base de datos.
+
+Si esta carpeta está vacía se usan los videos de assets/videos (si hay).

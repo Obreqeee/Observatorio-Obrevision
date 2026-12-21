@@ -1,0 +1,10 @@
+# Panel interactivo en la Jetson (Python 3.12 aarch64). GTK/WebKit vienen de apt (python3-gi).
+pywebview==6.2.1
+mysql-connector-python>=9,<27
+psutil>=5.9,<8
+vosk==0.3.45
+Flask>=3.0,<4
+Pillow>=10,<13
+numpy>=1.26,<3
+# Voz de Quibar sin el asistente: Piper local (ruedas aarch64 desde 1.3)
+piper-tts>=1.3,<2

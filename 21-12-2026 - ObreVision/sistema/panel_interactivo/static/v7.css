@@ -1,0 +1,50 @@
+/* V7: targeted visual changes only. Quibar: +30% over V6.
+   Reserve the additional vertical space so the mascot does not cover more birds.
+   Keep the speech bubble and its anchor unchanged. */
+.catalog-guide img { width:156px; height:156px; }
+.catalog-footer { height:106px; flex-basis:106px; min-height:106px; }
+@media(max-height:740px) {
+  .catalog-guide img { width:120px; height:120px; }
+  .catalog-footer { height:84px; flex-basis:84px; min-height:84px; }
+}
+/* No question remains: shrink to content and center within the scene.
+   Questions retain the original two-column flexible layout. */
+.id-board.single {
+  flex:0 1 auto;
+  width:min(1040px,100%);
+  min-height:0;
+  margin:auto;
+  overflow:auto;
+  justify-content:flex-start;
+}
+.id-board.single .id-layout { flex:none; align-items:start; }
+.id-board.single .id-state { gap:16px; }
+.id-board.single .id-found-actions { justify-content:center; }
+.id-board.single .id-controls { width:100%; }
+.id-board.single .id-found .mg-reveal { padding:clamp(16px,2.4vw,32px); gap:clamp(14px,2vw,30px); }
+.id-board.single .id-found .mg-reveal img { width:clamp(115px,15vw,225px); }
+@media(max-width:720px) {
+  .id-board.single .id-found .mg-reveal { flex-direction:column; text-align:center; }
+  .id-board.single .id-controls { grid-template-columns:1fr; }
+}
+/* Accessible light contrast: strengthen boundaries without repainting the UI.
+   Use inset outlines on cards to avoid changing layout or introducing shadows.
+   Preserve the habitat, photographs, color-coded facts and feedback states. */
+html.high-contrast { --ink:#092c40; --muted:#345465; --blue:#174b91; --blue-deep:#092c40; --hc-line:#34596e; }
+html.high-contrast :is(.topbar,.search-shell,.scene-heading,.group-title,.group-count,.bird-nameplate,.fact-card,.access-panel,.access-row,.game-board,.id-side,.id-progress,.adventure-tile,.exhibition-copy,.guide-bubble,.detail-dialog,.detail-gallery,.detail-photo,.exit-dialog,.roulette-dialog,.language-menu,.mg-reveal,.recent-empty,.recent-item,.reel-card) {
+  outline:2px solid var(--hc-line); outline-offset:-2px;
+}
+html.high-contrast :is(.head-btn,.secondary-btn,.primary-btn,.big-action,.side-link,.rail-toggle,.rail-link,.id-option,.id-bird,.game-option,.mg-pic,.cvd-option,.gallery-switch,.detail-thumbs button,.close-btn,.catalog-nav,.scale-actions button,.language-menu button,.switch) {
+  outline:2px solid var(--hc-line); outline-offset:-2px;
+}
+html.high-contrast :is(.bird-nameplate b,.bird-nameplate i,.fact-card p,.detail-sub,.gallery-note,.scene-heading p,.guide-bubble,.access-row small,.search-shell input::placeholder) { color:var(--muted); }
+html.high-contrast :is(.bird-nameplate b,.scene-heading h1,.fact-title,.access-label,.mg-reveal h3) { color:var(--ink); }
+html.high-contrast :is(.search-shell,.bird-nameplate,.scene-heading,.guide-bubble,.group-title,.group-count) { background-color:#fff; }
+html.high-contrast :is(.cvd-option.active,.language-menu button[aria-pressed=true],.detail-thumbs button.active,.page-dot.active,.switch.on,.side-link.active) { outline:3px solid #15568a; outline-offset:-3px; }
+html.high-contrast :is(.game-option.correct,.mg-pic.correct,.id-option.correct) { outline:3px solid #08734d; outline-offset:-3px; }
+html.high-contrast :is(.game-option.wrong,.mg-pic.wrong,.id-option.wrong) { outline:3px dashed #a53d20; outline-offset:-3px; }
+html.high-contrast[data-cvd]:not([data-cvd="none"]) :is(.game-option.correct,.mg-pic.correct,.id-option.correct) { outline-color:#0072b2; }
+html.high-contrast[data-cvd]:not([data-cvd="none"]) :is(.game-option.wrong,.mg-pic.wrong,.id-option.wrong) { outline-color:#b44a00; }
+html.high-contrast :is(button,input,[tabindex]):focus-visible { outline:3px solid #135b9d; outline-offset:3px; }
+html.high-contrast .search-shell:focus-within { outline:3px solid #135b9d; outline-offset:-3px; }
+html.high-contrast #offline-banner { outline:2px solid #7a5100; outline-offset:-2px; }

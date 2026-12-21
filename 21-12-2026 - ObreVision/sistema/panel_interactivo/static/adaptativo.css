@@ -1,0 +1,36 @@
+/* ObreVision · fluidez adaptativa (Jetson). Solo con las clases que pone adaptativo.js
+   (html.ov-ajuste-1 / html.ov-ajuste-2) cuando la pantalla no alcanza a moverse fluida.
+   No detiene animaciones ni oculta funciones: cambia efectos caros por equivalentes planos.
+   En Windows nadie pone estas clases y nada cambia. */
+
+/* Nivel 1: desenfoque de fondo -> panel algo más opaco (se lee igual). */
+html.ov-ajuste-1 *,
+html.ov-ajuste-1 *::before,
+html.ov-ajuste-1 *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html.ov-ajuste-1 .scene-heading,
+html.ov-ajuste-1 .bird-nameplate,
+html.ov-ajuste-1 .content-info .group-title { background: #fffffff2 !important; }
+html.ov-ajuste-1 .bird-num { background: #ffffffeb !important; }
+html.ov-ajuste-1 .access-panel { background: #fffffffa !important; }
+html.ov-ajuste-1 .modal-backdrop,
+html.ov-ajuste-1 .exit-backdrop { background: #092e45e0 !important; }
+html.ov-ajuste-1 .detail-backdrop { background: #092e45b0 !important; }
+html.ov-ajuste-1 .idle-cta { background: #0e3b51cc !important; }
+
+/* Nivel 2: sombras calculadas por filtro en imágenes que se mueven -> sin sombra.
+   Las aves siguen flotando y volando; solo se deja de recalcular su sombra en cada cuadro.
+   La silueta negra del juego "¿Quién es?" se conserva. */
+html.ov-ajuste-2 .bird-art img,
+html.ov-ajuste-2 .bird-card:hover .bird-art img,
+html.ov-ajuste-2 .catalog-scroll .bird-card:hover .bird-art img,
+html.ov-ajuste-2 .catalog-nav,
+html.ov-ajuste-2 .idle-figure,
+html.ov-ajuste-2 .roulette-wrap,
+html.ov-ajuste-2 .wheel-option img,
+html.ov-ajuste-2 .mystery-image.revealed { filter: none !important; }
+html.ov-ajuste-2 .mystery-image:not(.revealed) { filter: brightness(0) !important; }
+/* El paisaje desenfocado del modo por voz queda fijo (el desenfoque se calcula una vez, no en cada cuadro). */
+html.ov-ajuste-2 .vm-blur-inner { animation-play-state: paused !important; }

@@ -1,0 +1,32 @@
+/* «Actualizar el sistema»: botón en Accesibilidad y pantalla de carga con el fondo del refugio. */
+.ov-act-boton { width: 100%; justify-content: center; }
+.ov-actualizar[hidden] { display: none; }
+.ov-actualizar { position: fixed; inset: 0; z-index: 9500; display: grid; place-items: center; overflow: hidden;
+  opacity: 0; transition: opacity .25s ease; cursor: progress; touch-action: none; color: #fff; }
+.ov-actualizar.visible { opacity: 1; }
+.ov-act-fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ov-act-velo { position: absolute; inset: 0; background: linear-gradient(150deg, #0b2337c4, #0a2430eb); }
+.ov-act-caja { position: relative; display: flex; flex-direction: column; align-items: center; gap: .9rem;
+  max-width: min(92vw, 40rem); padding: 2rem 2.25rem; text-align: center; }
+.ov-act-kicker { font-size: .78rem; letter-spacing: .23em; color: #abf0ee; font-weight: 800; }
+.ov-act-titulo { margin: 0; font-size: clamp(1.7rem, 4vw, 3.4rem); line-height: 1.12; }
+.ov-act-estado { margin: 0; font-size: clamp(1rem, 1.8vw, 1.35rem); min-height: 1.6em; }
+.ov-act-giro { width: 4.2rem; height: 4.2rem; border-radius: 50%; border: .42rem solid #c5f5f13a;
+  border-top-color: #85e9ec; animation: ov-act-giro 1s linear infinite; }
+.ov-actualizar.fin .ov-act-giro { animation: none; border-color: #6fe0a1; background: #6fe0a1 url('/assets/lucide/check.svg') center / 62% no-repeat; }
+.ov-actualizar.fin.con-aviso .ov-act-giro { border-color: #f5c35b; background: #f5c35b; }
+.ov-actualizar.quieto .ov-act-giro { animation: none; border-top-color: #c5f5f13a; border-color: #85e9ec #c5f5f13a #c5f5f13a #c5f5f13a; }
+@keyframes ov-act-giro { to { transform: rotate(360deg); } }
+.ov-act-pasos { list-style: none; margin: .4rem 0 0; padding: .85rem 1.2rem; display: grid; gap: .55rem; text-align: left;
+  border: 1px solid #c5f5f15e; border-radius: 1rem; background: #082d3dc9; font-size: clamp(.95rem, 1.5vw, 1.15rem); }
+.ov-act-pasos li { display: flex; align-items: center; gap: .65rem; opacity: .6; }
+.ov-act-pasos li::before { content: ''; flex: none; width: 1.15rem; height: 1.15rem; border-radius: 50%; border: 2px solid #c5f5f19e; }
+.ov-act-pasos li[data-estado="activo"] { opacity: 1; }
+.ov-act-pasos li[data-estado="activo"]::before { border-color: #85e9ec; border-top-color: transparent; animation: ov-act-giro .9s linear infinite; }
+.ov-actualizar.quieto .ov-act-pasos li::before { animation: none !important; }
+.ov-act-pasos li[data-estado="ok"] { opacity: 1; }
+.ov-act-pasos li[data-estado="ok"]::before { border-color: #6fe0a1; background: #6fe0a1 url('/assets/lucide/check.svg') center / 80% no-repeat; }
+.ov-act-pasos li[data-estado="aviso"] { opacity: 1; color: #ffe2a3; }
+.ov-act-pasos li[data-estado="aviso"]::before { border-color: #f5c35b; background: #f5c35b; }
+.ov-act-pasos li[data-estado="error"] { opacity: 1; color: #ffc1b8; }
+.ov-act-pasos li[data-estado="error"]::before { border-color: #f08a7a; background: #f08a7a; }

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="ObreVision: exploración interactiva de las aves y sus hábitats.">
+  <title>ObreVision · Museo interactivo</title>
+  <script>try{if(new URLSearchParams(location.search).get('modo')==='liviano')document.documentElement.classList.add('ov-liviano')}catch(e){}</script>
+  <link rel="stylesheet" href="/style.css?v=9">
+  <link rel="stylesheet" href="/bird-idle.css?v=3.5.3">
+  <link rel="stylesheet" href="/minijuegos.css?v=3.5.3">
+  <link rel="stylesheet" href="/accesibilidad.css?v=7">
+  <link rel="stylesheet" href="/modovoz.css?v=7">
+  <link rel="stylesheet" href="/rendimiento.css?v=3.5.4">
+  <link rel="stylesheet" href="/visual-revision.css?v=7">
+  <link rel="stylesheet" href="/v3.css?v=7">
+  <link rel="stylesheet" href="/v4.css?v=7">
+  <link rel="stylesheet" href="/v5.css?v=7">
+  <link rel="stylesheet" href="/v6.css?v=6">
+  <link rel="stylesheet" href="/v7.css?v=7">
+  <link rel="stylesheet" href="/v8.css?v=15">
+  <link rel="stylesheet" href="/refugio-ia.css?v=3">
+<link rel="stylesheet" href="/fluidez.css?v=2">
+<link rel="stylesheet" href="/adaptativo.css?v=1">
+<link rel="stylesheet" href="/actualizar.css?v=1">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none"><defs><filter id="protan" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0.4789 0.4769 0.0442 0 0  0.5973 -0.6887 1.0914 0 0  0 0 0 1 0"/></filter><filter id="deutan" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0.1628 0.7250 0.1122 0 0  0.4547 -0.6454 1.1907 0 0  0 0 0 1 0"/></filter><filter id="tritan" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.7412 -0.4072 0.6660 0 0  0.0751 0.5852 0.3397 0 0  0 0 1 0 0  0 0 0 1 0"/></filter></defs></svg>
+<div id="app" class="app">
+  <div class="landscape" aria-hidden="true"></div>
+  <header class="topbar" aria-label="Barra de navegación principal">
+    <div class="brand" title="Colbún y ObreVision">
+      <img class="brand-colbun" src="/assets/brands/colbun.png" alt="Colbún">
+      <span class="brand-divider" aria-hidden="true"></span>
+      <img class="brand-obrevision" src="/assets/brands/obrevision-v6.webp" alt="ObreVision">
+    </div>
+    <label class="search-shell">
+      <span class="ico" style="--icon:url('/assets/lucide/search.svg')" aria-hidden="true"></span>
+      <input id="searchInput" type="search" autocomplete="off" placeholder="¿Qué ave quieres descubrir?" aria-label="Buscar ave" spellcheck="false">
+      <kbd id="searchHint">Ctrl K</kbd>
+    </label>
+    <nav class="header-actions" aria-label="Preferencias"><button id="fullscreenBtn" class="head-btn fullscreen-btn" type="button" title="Cambiar distribución de aves" aria-label="Cambiar distribución de aves"><span class="ico" style="--icon:url('/assets/lucide/grid-view.svg')"></span><span id="gridModeText">2×3</span></button>
+      <button id="accessBtn" class="head-btn" type="button" aria-controls="accessPanel" aria-expanded="false" aria-label="Accesibilidad" title="Accesibilidad"><span class="ico" style="--icon:url('/assets/lucide/sliders-horizontal.svg')" aria-hidden="true"></span><span data-i18n="accessibility">Accesibilidad</span></button>
+      <button id="voiceBtn" class="head-btn voice-btn" type="button" aria-label="Modo por voz" aria-describedby="voiceHint"><span class="ico" style="--icon:url('/assets/lucide/mic.svg')" aria-hidden="true"></span><span class="sr-only">Modo por voz</span></button><span id="voiceHint" class="voice-hint" role="tooltip">Para personas ciegas o con baja visión. También puedes mantener el dedo 5 segundos sobre la pantalla.</span>
+      <div class="language-wrap" id="languageWrap"><button id="langBtn" class="head-btn language-switch" type="button" aria-expanded="false" aria-controls="languageMenu"><span class="ico" style="--icon:url('/assets/lucide/languages.svg')" aria-hidden="true"></span><span id="languageText">Español</span><span class="lang-chevron" aria-hidden="true"></span></button><div id="languageMenu" class="language-menu" hidden role="group" aria-label="Idioma"><button data-lang="es" type="button"><span>ES</span> Español <i>✓</i></button><button data-lang="en" type="button"><span>EN</span> English <i>✓</i></button><button data-lang="pt" type="button"><span>PT</span> Português <i>✓</i></button></div></div>
+    </nav>
+  </header>
+  <div class="workspace">
+    <aside id="sidebar" class="sidebar" aria-label="Categorías de aves">
+      <div class="sidebar-rail">
+        <button id="sidebarToggle" class="rail-toggle" type="button" aria-label="Abrir categorías" aria-expanded="false" aria-controls="sidebarContent"><span class="ico" style="--icon:url('/assets/lucide/chevron-right.svg')" aria-hidden="true"></span></button>
+        <div id="sidebarRailNav" class="rail-nav" aria-label="Navegación rápida de hábitats"></div>
+        <span class="rail-bottom-dot" aria-hidden="true"></span>
+      </div>
+      <div id="sidebarContent" class="sidebar-content" inert></div>
+    </aside>
+    <main id="main" class="main" aria-live="off"><div id="scene" class="scene"><div class="startup"><span class="startup-mark">◌</span><h1>ObreVision</h1><p>Preparando tu exploración…</p></div></div></main>
+  </div>
+  <div id="modalRoot"></div>
+  <div id="accessPanel" class="access-panel" hidden></div>
+  <div id="idleScreen" class="bird-idle" hidden>
+    <div class="idle-flock" aria-hidden="true"></div>
+    <div class="refugio-stage" hidden>
+      <div class="refugio" role="dialog" aria-modal="true" aria-labelledby="refugio-title" hidden>
+        <img class="refugio-fondo" alt="" draggable="false" decoding="async">
+        <div class="refugio-mensaje">
+          <h1 id="refugio-title">¡VEN A EXPLORAR CON QUIBAR!</h1>
+          <p>Toca la pantalla para entrar</p>
+        </div>
+        <div class="refugio-audio" role="group" aria-label="Sonido ambiental">
+          <button class="refugio-mute" type="button" aria-label="Silenciar ambiente" aria-pressed="false" title="Silenciar ambiente"><span class="ico" style="--icon:url('/assets/lucide/volume-2.svg')" aria-hidden="true"></span></button>
+          <input class="refugio-volume" type="range" min="0" max="100" step="1" value="60" aria-label="Volumen ambiental" title="Volumen ambiental">
+        </div>
+        <button class="refugio-libro" type="button" aria-label="Entrar a explorar con Quibar">
+          <span class="refugio-libro-aviso" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="refugio-portal" aria-hidden="true" hidden></div>
+    </div>
+  </div>
+  <div id="voiceBar" class="voice-bar" role="region" aria-label="Narración" hidden><span class="voice-dot" aria-hidden="true"></span><p id="voiceCaption"></p></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <audio id="songPlayer" preload="none"></audio>
+</div>
+<script src="/app.js?v=19" defer></script>
+<script src="/habla.js?v=4" defer></script>
+<script src="/accesibilidad.js?v=voz6" defer></script>
+<script src="/minijuegos.js?v=3.5.5" defer></script>
+<script src="/identificar.js?v=local2r" defer></script>
+<script src="/modovoz.js?v=voz7" defer></script>
+<script src="/portugues.js?v=5" defer></script>
+<script src="/refugio-ia.js?v=3" defer></script>
+<script src="/bird-idle.js?v=15" defer></script>
+<script src="/performance.js?v=3" defer></script>
+<script src="/adaptativo.js?v=1" defer></script>
+<script src="/actualizar.js?v=1" defer></script></body>
+</html>

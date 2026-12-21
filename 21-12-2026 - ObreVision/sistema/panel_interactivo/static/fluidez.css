@@ -1,0 +1,22 @@
+/* ObreVision · Etapa 3: fluidez.
+   El oscurecido detrás de la ficha animaba background-color, que el navegador vuelve a pintar en
+   cada cuadro sobre toda el área del catálogo. Ahora es una capa propia que solo cambia de opacidad
+   (la mueve la tarjeta gráfica, sin trabajo del procesador). Mismo color y duración que antes. */
+.detail-backdrop{background:transparent!important;animation:none!important;isolation:isolate}
+.detail-backdrop::before{content:'';position:absolute;inset:0;border-radius:inherit;background:#0f3d572e;pointer-events:none;z-index:-1;animation:ovSombraEntra .28s ease both}
+.detail-backdrop.is-closing::before{animation:ovSombraSale .28s ease both}
+@keyframes ovSombraEntra{from{opacity:0}to{opacity:1}}
+@keyframes ovSombraSale{from{opacity:1}to{opacity:0}}
+html:is(.reduce-motion,.ov-liviano) .detail-backdrop::before{animation:none!important}
+@media (prefers-reduced-motion:reduce){.detail-backdrop::before{animation:none!important}}
+
+/* Etapa 3b (11-12): la ficha ocupa casi todo el espacio de la escena. Antes quedaba un marco oscuro
+   alrededor y abajo los botones de canto se cortaban. El velo ahora es suave (18 %) y casi no se ve. */
+.detail-backdrop{padding:clamp(4px,.45vw,8px)!important}
+.detail-backdrop .museum-detail{height:100%!important;max-height:100%!important}
+.detail-backdrop .detail-actions{margin-top:auto!important}
+@media (min-height:900px){.detail-backdrop .detail-photo{height:clamp(220px,42vh,480px)}}
+@media (max-height:800px){.detail-backdrop .detail-head{min-height:56px;padding-bottom:6px;margin-bottom:8px}.detail-backdrop .detail-photo{height:clamp(160px,29vh,240px)}.detail-backdrop .detail-actions{padding-top:8px}}
+
+/* Borde de foco solo con teclado (ver app.js: clase ov-teclado). */
+html:not(.ov-teclado) :focus-visible{outline:none!important}

@@ -1,0 +1,119 @@
+/* Desarrollo local V2: solo los cambios visuales solicitados. Sin alterar el motor de paginación. */
+#fullscreenBtn{width:86px;min-width:86px;padding:0 8px;gap:6px;font-size:13px;height:46px}
+#fullscreenBtn #gridModeText{display:inline!important;font-size:13px;font-weight:800;white-space:nowrap}
+#voiceBtn{width:46px;min-width:46px;padding:0;position:relative}
+.voice-hint{display:none;position:absolute;right:180px;top:calc(100% + 5px);width:280px;z-index:100;padding:12px 15px;background:#103550;color:white;border-radius:12px;font-size:14px;line-height:1.4;box-shadow:0 6px 18px #092b4244;pointer-events:none}
+#voiceBtn:hover + .voice-hint,#voiceBtn:focus-visible + .voice-hint{display:block}
+#langBtn{padding:0 9px;gap:5px}
+#languageSelect{font-size:14px;font-weight:750;max-width:105px;color:var(--blue-deep);background:transparent;border:0;cursor:pointer;min-height:42px}
+.scene-buttons{gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.scene-buttons .identify-action{background:#fff;color:#14576c;border-color:#17a4af;min-width:0;max-width:none;padding:0 14px;box-shadow:0 4px 0 #1ba3c125}
+.scene-buttons .identify-action .ico{font-size:1.45em;color:#087d98}
+.scene-buttons .big-action{min-width:0;padding-inline:15px}
+.catalog-scroll .bird-num,.reel-number{display:none!important}
+/* No frame around the bird. Only its label is styled. */
+.catalog-scroll .bird-nameplate{width:min(94%,290px);padding:6px 12px 7px;background:#f8fcfcf7;border:1px solid #ffffff;border-bottom:3px solid var(--accent);border-radius:9px;box-shadow:0 3px 10px #11384b25;backdrop-filter:none;min-height:0}
+.catalog-scroll .bird-nameplate b{font-size:1rem;line-height:1.18;letter-spacing:-.015em;font-weight:850;white-space:normal;overflow-wrap:anywhere}
+.catalog-scroll .bird-nameplate i{font-size:.75rem;line-height:1.18;margin-top:3px;white-space:normal;overflow-wrap:anywhere;color:#456779}
+.catalog-scroll .bird-grid[style*="--cols:4"] .bird-nameplate{padding:4px 8px 5px}
+.catalog-scroll .bird-grid[style*="--cols:4"] .bird-nameplate b{font-size:.88rem}
+.catalog-scroll .bird-grid[style*="--cols:4"] .bird-nameplate i{font-size:.68rem}
+.content-info .group-count{display:flex;align-items:center;gap:6px;color:#184b64;background:#fffef4f2;font-weight:800}
+.content-info .group-count[hidden]{display:none}
+.catalog-footer{height:70px;flex-basis:70px;min-height:70px;align-items:flex-end;padding-bottom:8px}
+.catalog-footer .catalog-nav.back{bottom:10px}
+.catalog-guide{position:absolute;right:0;bottom:0;display:flex;align-items:flex-end;gap:8px;pointer-events:none;max-width:44%;height:70px}
+.catalog-guide img{height:70px;width:70px;object-fit:contain;flex:none;display:block}
+.guide-bubble{position:relative;align-self:center;font-size:clamp(12px,.85rem,17px);line-height:1.25;font-weight:750;color:#153e54;background:#fffdf6f7;border:1px solid #c4dce3;border-radius:14px;padding:8px 12px;max-width:260px;box-shadow:0 3px 9px #10355024}
+.guide-bubble:after{content:'';position:absolute;right:-7px;bottom:12px;width:12px;height:12px;background:#fffdf6;border-right:1px solid #c4dce3;border-top:1px solid #c4dce3;transform:rotate(45deg)}
+.catalog-footer .page-markers{max-width:45%;overflow-x:auto;min-height:28px;padding-inline:5px}
+.catalog-footer .page-dot{flex:none}
+/* Keep settings independently anchored and controls physically stable at every zoom level. */
+html #accessPanel.access-panel{width:min(410px,calc(100vw - 24px));right:12px;top:94px;max-height:calc(100dvh - 106px);padding:12px 16px 16px;font-size:16px;border-radius:22px;background:#fbfdfff7;backdrop-filter:none;animation:none;box-sizing:border-box}
+#accessPanel .access-header.compact{display:flex;justify-content:flex-end;min-height:38px;margin:0}
+#accessPanel .close-btn{width:38px;height:38px;min-width:38px;font-size:18px;padding:0}
+#accessPanel .access-section{font-size:13px;line-height:20px;margin:8px 0 3px}
+#accessPanel .access-row{padding:10px 12px;gap:8px;margin:7px 0;min-height:54px}
+#accessPanel .access-label,#accessPanel label{font-size:14px;line-height:19px;min-width:0;font-weight:800}
+#accessPanel .access-row small{font-size:12px;line-height:16px}
+#accessPanel .scale-actions{display:grid;grid-template-columns:44px 54px 44px;gap:5px;align-items:center;flex:none}
+#accessPanel .scale-actions b{font-size:16px;font-variant-numeric:tabular-nums;text-align:center;width:54px;min-width:0}
+#accessPanel .scale-actions button{width:44px;height:40px;font-size:17px;padding:0;transform:none!important}
+#accessPanel .cvd-option{font-size:13px;min-height:42px;padding:6px 7px;gap:5px;overflow-wrap:anywhere}
+#accessPanel .cvd-option .cvd-swatch{width:20px;height:15px}
+#accessPanel .switch{width:52px;height:30px;flex:none}
+#accessPanel .access-reset{font-size:14px;height:42px;min-height:42px;margin-top:5px}
+/* Palette is not the only signal: outline, text and selection marker persist. */
+html[data-cvd="protan"]{--green:#0072b2;--cyan:#0072b2;--red:#b95300}
+html[data-cvd="deutan"]{--green:#0072b2;--cyan:#0072b2;--red:#b95300}
+html[data-cvd="tritan"]{--green:#247845;--cyan:#247845;--red:#a33b60}
+html:not([data-cvd="none"]) .cvd-option.active{outline:2px solid currentColor;outline-offset:1px}
+html:not([data-cvd="none"]) .rail-category.active{outline:3px solid #fff;outline-offset:-5px}
+html:not([data-cvd="none"]) .game-option.wrong{border-style:dashed}
+html:not([data-cvd="none"]) .game-option.correct{border-width:3px}
+/* Voice settings remain in the actual voice screen, not hidden in accessibility. */
+html.vm-on #voiceBtn,html.vm-on #voiceHint{display:none!important}
+.vm-settings{position:absolute;top:12px;right:14px;z-index:5;display:flex;gap:14px;align-items:center;background:#071b2ae8;color:#fff;border:1px solid #c5e0ed;border-radius:14px;padding:9px 12px;font-size:14px;touch-action:manipulation}
+.vm-settings label{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:750}
+.vm-settings input{width:88px;accent-color:#ffd02d;touch-action:auto}
+.vm-suspended .vm-settings,.vm-leaving .vm-settings{display:none}
+/* Five visual activities; short labels, large semantic pictograms. */
+.adventure-hub{max-width:1240px;gap:14px;justify-content:center;padding:10px 14px 20px}
+.adventure-hub > section{padding:0 0 8px}
+.adventure-hub > section + section{border-top:1px solid #fff8;box-shadow:none;margin-top:0;padding-top:12px}
+.adventure-hub .games-landing.kids{grid-template-columns:repeat(3,minmax(0,1fr))}
+.adventure-hub .games-landing.challenge{grid-template-columns:repeat(2,minmax(0,1fr))}
+.adventure-hub .adventure-tile{min-height:clamp(130px,23vh,244px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;position:relative;gap:14px;padding:20px 22px;border:1px solid #fff;border-left:5px solid var(--accent);border-top:1px solid #fff;border-radius:23px;background:#ffffffef;box-shadow:0 7px 22px #163a5429;text-align:left;overflow:hidden}
+.adventure-icon{display:grid;place-items:center;border-radius:18px;width:74px;height:74px;background:var(--soft);color:var(--accent);flex:none}
+.adventure-icon .ico{width:44px;height:44px}
+.adventure-copy{display:flex;flex-direction:column;gap:6px;padding-right:28px;min-width:0}
+.adventure-copy strong{font-size:clamp(1.05rem,1.7vw,1.65rem);line-height:1.15;color:var(--ink)}
+.adventure-copy small{font-size:.87rem;color:var(--muted);line-height:1.3}
+.adventure-play{position:absolute;bottom:20px;right:20px;display:grid;place-items:center;border-radius:50%;width:38px;height:38px;background:var(--accent);color:#fff}
+.adventure-hub .games-landing.challenge .adventure-tile{min-height:130px;flex-direction:row;align-items:center;justify-content:flex-start}
+/* Identification: a stable question column and control dock; candidate list scrolls independently. */
+.id-board{width:min(1450px,100%);max-width:none;flex:1;min-height:0;margin:8px auto 0;padding:clamp(14px,1.8vw,28px);overflow:auto;justify-content:stretch}
+.id-board .id-layout{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);flex:1;min-height:0;align-items:stretch;gap:20px}
+.id-board.single .id-layout{grid-template-columns:1fr}
+.id-state{min-width:0;min-height:0;gap:12px}
+.id-state.question-state{display:grid;grid-template-rows:116px minmax(0,1fr) auto;min-height:0;align-content:start}
+.id-question-head{display:flex;flex-direction:column;justify-content:flex-start;gap:8px;min-height:0;overflow:auto}
+.id-question-head h2{font-size:clamp(1.35rem,2.3vw,2.25rem);line-height:1.12}
+.id-options,.id-options.colors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(72px,auto);align-content:start;gap:10px;overflow-y:auto;min-height:0;padding:2px}
+.id-option{min-height:72px;padding:12px 14px;gap:10px;border-radius:15px;text-align:left;line-height:1.2;transform:none!important}
+.id-option .ico{width:28px;height:28px;color:var(--blue);flex:none}
+.id-controls{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch;min-height:52px}
+.id-controls .secondary-btn{min-width:0;white-space:normal;font-size:.8rem;padding:7px 8px;transform:none!important;min-height:52px;justify-content:center}
+.id-side{min-height:0;display:flex;flex-direction:column;padding:12px;gap:8px}
+.id-progress{display:flex;align-items:center;gap:10px;flex:none;min-height:70px}
+.id-progress img{width:64px;height:64px;object-fit:contain;flex:none}
+.id-progress strong{display:block;font-size:1rem;color:var(--blue);line-height:1.2;margin-bottom:5px}
+.id-progress h3{margin:0;font-size:.9rem}
+.id-grid{flex:1;min-height:0;max-height:none;overflow-y:auto;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));grid-auto-rows:minmax(112px,auto);align-content:start}
+.id-bird{min-height:112px;animation:none;justify-content:center;padding:8px;gap:5px}
+.id-bird-img{height:72px}
+.id-bird-img img{object-fit:contain;max-width:100%;max-height:100%}
+@media(max-width:1280px){.brand{min-width:0;gap:9px}.brand-colbun{width:125px}.brand-obrevision{width:92px}.topbar{gap:12px;padding-inline:16px}.header-actions{gap:6px}.scene-buttons .big-action{height:54px;padding-inline:10px;gap:7px}.scene-buttons .big-action small{display:none}.catalog-guide{max-width:44%}.id-question-head h2{font-size:1.5rem}}
+@media(max-width:950px){.scene-buttons{justify-content:flex-start}.id-board .id-layout{grid-template-columns:1fr}.id-state.question-state{grid-template-rows:auto auto auto}.id-options{max-height:none;overflow:visible}.id-grid{max-height:350px}.adventure-hub .games-landing.kids{grid-template-columns:repeat(2,minmax(0,1fr))}.vm-settings{position:relative;top:auto;right:auto;margin:0 auto 6px;flex-wrap:wrap}}
+html:is([data-text="l"],[data-text="xl"]) .id-board .id-layout{grid-template-columns:1fr}
+html:is([data-text="l"],[data-text="xl"]) .id-state.question-state{display:flex}
+html:is([data-text="l"],[data-text="xl"]) .id-options{overflow:visible}
+html:is([data-text="l"],[data-text="xl"]) .adventure-hub .games-landing.kids{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-text="xl"] .adventure-hub .games-landing.kids,html[data-text="xl"] .adventure-hub .games-landing.challenge{grid-template-columns:1fr}
+@media(max-height:740px){.catalog-footer{height:56px;flex-basis:56px;min-height:56px}.catalog-guide{height:56px}.catalog-guide img{height:56px;width:56px}.guide-bubble{font-size:12px;padding:6px 9px}.id-state.question-state{grid-template-rows:98px minmax(0,1fr) auto}.id-option{min-height:62px}.id-options,.id-options.colors{grid-auto-rows:minmax(62px,auto)}.adventure-hub .adventure-tile{min-height:165px;padding:14px}.adventure-hub .games-landing.challenge .adventure-tile{min-height:110px}.adventure-icon{width:56px;height:56px}.adventure-icon .ico{width:34px;height:34px}}
+/* Inline filter definitions avoid external SVG-fragment limitations in embedded engines. */
+html[data-cvd="protan"]{--ob-cvd:url('#protan')}
+html[data-cvd="deutan"]{--ob-cvd:url('#deutan')}
+html[data-cvd="tritan"]{--ob-cvd:url('#tritan')}
+html:not([data-cvd="none"]) .bird-nameplate{border-bottom-width:4px}
+/* Label hierarchy: a slender colour marker and a clearly separated scientific line. */
+.catalog-scroll .bird-nameplate{width:min(92%,264px);border-radius:12px;border:1px solid #d5e3e9;border-bottom:0;border-left:4px solid var(--accent);padding:7px 13px;background:#f8fcfbed;text-align:center}
+.catalog-scroll .bird-nameplate b{font-weight:850;letter-spacing:-.025em}
+.catalog-scroll .bird-nameplate i{color:#426477;font-size:.73rem;margin-top:2px}
+.catalog-guide img{width:84px;height:84px;align-self:flex-end}
+.catalog-guide{height:70px}
+#accessPanel .access-label,#accessPanel label{font-size:15px;line-height:20px}
+#accessPanel .cvd-option{font-size:14px}
+@media(min-width:951px) and (min-height:800px){.id-options,.id-options.colors{grid-auto-rows:minmax(105px,auto)}.id-option{min-height:105px;font-size:1.13rem}.id-option .ico{width:34px;height:34px}.id-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(130px,auto)}.id-bird-img{height:86px}.id-bird b{font-size:.86rem}}
+@media(max-height:740px){.catalog-guide img{width:64px;height:64px}}
+@media(max-height:740px){.catalog-scroll .bird-nameplate{padding-block:4px}.catalog-scroll .bird-nameplate i{margin-top:1px}.catalog-scroll .bird-grid[style*="--cols:4"] .bird-nameplate{padding-block:3px}}

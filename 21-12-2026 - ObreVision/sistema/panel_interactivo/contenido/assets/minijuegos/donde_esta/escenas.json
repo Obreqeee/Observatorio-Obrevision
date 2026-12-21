@@ -1,0 +1,5 @@
+{
+  "_formato": "Copia tus fotos en esta carpeta y agrega una escena por foto. x e y van de 0 a 1 (0,0 = esquina superior izquierda) y marcan el centro del ave. radio es el margen de acierto (0.07 = 7 % del ancho). especie es el id_especie de la base de datos. pista es opcional. Mientras no existan escenas propias, el juego crea escenas con los fondos de hábitat y las ilustraciones.",
+  "_ejemplo": { "imagen": "garza_en_la_orilla.jpg", "especie": 11, "x": 0.62, "y": 0.48, "radio": 0.07, "pista": "Busca cerca del agua, entre los juncos." },
+  "escenas": []
+}

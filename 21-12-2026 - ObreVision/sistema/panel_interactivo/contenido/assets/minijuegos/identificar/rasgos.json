@@ -1,0 +1,474 @@
+{
+ "_formato": "Rasgos observables de cada especie (id_especie de la base de datos). Se usan en '¿Qué ave viste?' y en la búsqueda por canto del modo por voz. Cada especie puede tener varios valores por pregunta: conviene ser generoso, porque cada visitante percibe distinto. Para una especie nueva, agrega su id con valores de las listas de 'preguntas'.",
+ "preguntas": [
+  {
+   "id": "color",
+   "texto": "¿De qué color era principalmente?",
+   "ayuda": "Piensa en el color que más se veía.",
+   "valores": [
+    {
+     "id": "blanco",
+     "texto": "Blanco",
+     "muestra": "#f7f7f2",
+     "texto_en": "White"
+    },
+    {
+     "id": "negro",
+     "texto": "Negro u oscuro",
+     "muestra": "#26292c",
+     "texto_en": "Black or dark"
+    },
+    {
+     "id": "cafe",
+     "texto": "Café",
+     "muestra": "#8a6243",
+     "texto_en": "Brown"
+    },
+    {
+     "id": "gris",
+     "texto": "Gris",
+     "muestra": "#9aa3a8",
+     "texto_en": "Grey"
+    },
+    {
+     "id": "rojizo",
+     "texto": "Rojizo o castaño",
+     "muestra": "#a5492c",
+     "texto_en": "Reddish or chestnut"
+    },
+    {
+     "id": "rosado",
+     "texto": "Rosado",
+     "muestra": "#f2a7b8",
+     "texto_en": "Pink"
+    }
+   ],
+   "texto_en": "What colour was it mostly?",
+   "ayuda_en": "Think of the colour you saw the most."
+  },
+  {
+   "id": "donde",
+   "texto": "¿Dónde la viste?",
+   "ayuda": "El lugar dice mucho de un ave.",
+   "valores": [
+    {
+     "id": "nadando",
+     "texto": "Nadando en el agua",
+     "texto_en": "Swimming in the water"
+    },
+    {
+     "id": "orilla",
+     "texto": "En la orilla o en el barro",
+     "texto_en": "On the shore or in the mud"
+    },
+    {
+     "id": "bosque",
+     "texto": "En el bosque o entre los arbustos",
+     "texto_en": "In the forest or among bushes"
+    },
+    {
+     "id": "campo",
+     "texto": "En el campo, un árbol o un edificio",
+     "texto_en": "In the countryside, a tree or a building"
+    }
+   ],
+   "texto_en": "Where did you see it?",
+   "ayuda_en": "The place says a lot about a bird."
+  },
+  {
+   "id": "marca",
+   "texto": "¿Qué te llamó más la atención?",
+   "ayuda": "Busca el detalle que la hacía distinta.",
+   "valores": [
+    {
+     "id": "cuello_negro",
+     "texto": "Cuello largo y negro",
+     "texto_en": "Long black neck"
+    },
+    {
+     "id": "pico_color",
+     "texto": "Pico de un color llamativo",
+     "texto_en": "A brightly coloured bill"
+    },
+    {
+     "id": "pico_largo",
+     "texto": "Pico muy largo y fino",
+     "texto_en": "Very long, thin bill"
+    },
+    {
+     "id": "pico_ancho",
+     "texto": "Pico muy ancho, como una cuchara",
+     "texto_en": "Very wide bill, like a spoon"
+    },
+    {
+     "id": "mancha_cara",
+     "texto": "Mancha blanca en la cara",
+     "texto_en": "White patch on the face"
+    },
+    {
+     "id": "penacho",
+     "texto": "Plumas de color en la cabeza",
+     "texto_en": "Coloured feathers on the head"
+    },
+    {
+     "id": "ojos_rojos",
+     "texto": "Ojos rojos",
+     "texto_en": "Red eyes"
+    },
+    {
+     "id": "patas_largas",
+     "texto": "Patas muy largas",
+     "texto_en": "Very long legs"
+    },
+    {
+     "id": "cara_corazon",
+     "texto": "Cara redonda, con forma de corazón",
+     "texto_en": "Round, heart-shaped face"
+    },
+    {
+     "id": "cola_levantada",
+     "texto": "Cola levantada",
+     "texto_en": "Raised tail"
+    },
+    {
+     "id": "nada_especial",
+     "texto": "Nada especial",
+     "texto_en": "Nothing special"
+    }
+   ],
+   "texto_en": "What caught your attention most?",
+   "ayuda_en": "Look for the detail that made it different."
+  },
+  {
+   "id": "tamano",
+   "texto": "¿De qué tamaño era?",
+   "ayuda": "Compárala con algo que conozcas.",
+   "valores": [
+    {
+     "id": "pequena",
+     "texto": "Pequeña, como una paloma o menos",
+     "texto_en": "Small, like a pigeon or smaller"
+    },
+    {
+     "id": "mediana",
+     "texto": "Mediana, como un pato",
+     "texto_en": "Medium, like a duck"
+    },
+    {
+     "id": "grande",
+     "texto": "Grande, más que un pato",
+     "texto_en": "Large, bigger than a duck"
+    }
+   ],
+   "texto_en": "How big was it?",
+   "ayuda_en": "Compare it with something you know."
+  },
+  {
+   "id": "momento",
+   "texto": "¿Cuándo la viste?",
+   "ayuda": "Algunas aves salen de noche.",
+   "valores": [
+    {
+     "id": "dia",
+     "texto": "De día",
+     "texto_en": "During the day"
+    },
+    {
+     "id": "noche",
+     "texto": "Al atardecer o de noche",
+     "texto_en": "At dusk or at night"
+    }
+   ],
+   "texto_en": "When did you see it?",
+   "ayuda_en": "Some birds come out at night."
+  }
+ ],
+ "especies": {
+  "1": {
+   "color": [
+    "blanco",
+    "negro"
+   ],
+   "donde": [
+    "nadando"
+   ],
+   "marca": [
+    "cuello_negro",
+    "pico_color"
+   ],
+   "tamano": [
+    "grande"
+   ],
+   "momento": [
+    "dia"
+   ]
+  },
+  "2": {
+   "color": [
+    "cafe"
+   ],
+   "donde": [
+    "nadando",
+    "orilla"
+   ],
+   "marca": [
+    "pico_color"
+   ],
+   "tamano": [
+    "mediana"
+   ],
+   "momento": [
+    "dia"
+   ]
+  },
+  "3": {
+   "color": [
+    "negro",
+    "gris"
+   ],
+   "donde": [
+    "nadando",
+    "orilla"
+   ],
+   "marca": [
+    "pico_color"
+   ],
+   "tamano": [
+    "mediana"
+   ],
+   "momento": [
+    "dia"
+   ]
+  },
+  "4": {
+   "color": [
+    "rojizo",
+    "cafe",
+    "negro"
+   ],
+   "donde": [
+    "nadando"
+   ],
+   "marca": [
+    "pico_color",
+    "cola_levantada"
+   ],
+   "tamano": [
+    "pequena",
+    "mediana"
+   ],
+   "momento": [
+    "dia"
+   ]
+  },
+  "5": {
+   "color": [
+    "cafe",
+    "rojizo"
+   ],
+   "donde": [
+    "nadando"
+   ],
+   "marca": [
+    "pico_ancho"
+   ],
+   "tamano": [
+    "mediana"
+   ],
+   "momento": [
+    "dia"
+   ]
+  },
+  "6": {
+   "color": [
+    "cafe",
+    "negro"
+   ],
+   "donde": [
+    "nadando",
+    "orilla"
+   ],
+   "marca": [
+    "mancha_cara"
+   ],
+   "tamano": [
+    "mediana"
+   ],
+   "momento": [
+    "dia"
+   ]
+  },
+  "7": {
+   "color": [
+    "gris",
+    "rojizo",
+    "negro"
+   ],
+   "donde": [
+    "nadando"
+   ],
+   "marca": [
+    "pico_largo"
+   ],
+   "tamano": [
+    "mediana",
+    "grande"
+   ],
+   "momento": [
+    "dia"
+   ]
+  },
+  "8": {
+   "color": [
+    "gris",
+    "blanco"
+   ],
+   "donde": [
+    "nadando"
+   ],
+   "marca": [
+    "penacho",
+    "ojos_rojos"
+   ],
+   "tamano": [
+    "pequena"
+   ],
+   "momento": [
+    "dia"
+   ]
+  },
+  "9": {
+   "color": [
+    "cafe",
+    "blanco"
+   ],
+   "donde": [
+    "orilla"
+   ],
+   "marca": [
+    "nada_especial"
+   ],
+   "tamano": [
+    "pequena"
+   ],
+   "momento": [
+    "dia"
+   ]
+  },
+  "10": {
+   "color": [
+    "cafe"
+   ],
+   "donde": [
+    "orilla"
+   ],
+   "marca": [
+    "pico_largo"
+   ],
+   "tamano": [
+    "pequena"
+   ],
+   "momento": [
+    "dia",
+    "noche"
+   ]
+  },
+  "11": {
+   "color": [
+    "blanco"
+   ],
+   "donde": [
+    "orilla"
+   ],
+   "marca": [
+    "patas_largas",
+    "pico_color"
+   ],
+   "tamano": [
+    "grande"
+   ],
+   "momento": [
+    "dia"
+   ]
+  },
+  "12": {
+   "color": [
+    "gris",
+    "negro",
+    "blanco"
+   ],
+   "donde": [
+    "orilla",
+    "campo"
+   ],
+   "marca": [
+    "ojos_rojos"
+   ],
+   "tamano": [
+    "mediana"
+   ],
+   "momento": [
+    "noche",
+    "dia"
+   ]
+  },
+  "13": {
+   "color": [
+    "blanco",
+    "cafe"
+   ],
+   "donde": [
+    "campo",
+    "bosque"
+   ],
+   "marca": [
+    "cara_corazon"
+   ],
+   "tamano": [
+    "mediana"
+   ],
+   "momento": [
+    "noche"
+   ]
+  },
+  "14": {
+   "color": [
+    "cafe",
+    "negro",
+    "rojizo"
+   ],
+   "donde": [
+    "bosque"
+   ],
+   "marca": [
+    "cola_levantada"
+   ],
+   "tamano": [
+    "mediana",
+    "pequena"
+   ],
+   "momento": [
+    "dia"
+   ]
+  },
+  "15": {
+   "color": [
+    "rosado",
+    "blanco"
+   ],
+   "donde": [
+    "nadando",
+    "orilla"
+   ],
+   "marca": [
+    "patas_largas"
+   ],
+   "tamano": [
+    "grande"
+   ],
+   "momento": [
+    "dia"
+   ]
+  }
+ }
+}

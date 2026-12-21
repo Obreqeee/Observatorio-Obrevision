@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec bash "${OBREVISION_HOME:-/opt/obrevision}/instalador/verificar.sh" "$@"

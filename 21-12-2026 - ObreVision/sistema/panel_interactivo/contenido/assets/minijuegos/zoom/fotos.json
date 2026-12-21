@@ -1,0 +1,5 @@
+{
+  "_formato": "Opcional. Fotos de alta resolución para el Zoom misterioso: \"id_especie\": \"archivo\". Sin entrada, se usa la fotografía principal de la base de datos.",
+  "_ejemplo": { "1": "cisne_cuello_negro_alta.jpg" },
+  "fotos": {}
+}

@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# ObreVision · panel interactivo en la Jetson.
+#
+#   obrevision-panel                 abre el panel con el modo de dibujado calibrado (o shm si no se calibró)
+#   obrevision-panel --seguro        modo compatible (dibujo por CPU): si la ventana sale en blanco o parpadea
+#   obrevision-panel --render MODO   gpu | gpu-cpu | shm | compat | software (solo esta vez)
+#   obrevision-panel --fps           muestra el contador de FPS desde el inicio (también F8)
+#   obrevision-panel --sin-adaptar   no cambia efectos aunque la pantalla no alcance a ir fluida
+#   obrevision-panel --consola       deja el registro en la terminal (diagnóstico)
+set -uo pipefail
+HOME_OBV="${OBREVISION_HOME:-/opt/obrevision}"
+cargar_env_obv() {   # solo CLAVE=valor; lo que ya venga en el entorno tiene prioridad
+  local l
+  [[ -f "$HOME_OBV/obrevision.env" ]] || return 0
+  while IFS= read -r l; do
+    [[ "$l" =~ ^([A-Z_][A-Z0-9_]*)=(.*)$ ]] || continue
+    [[ -n "${!BASH_REMATCH[1]+x}" ]] || export "${BASH_REMATCH[1]}=${BASH_REMATCH[2]}"
+  done <"$HOME_OBV/obrevision.env"
+}
+cargar_env_obv
+APP="$HOME_OBV/app/panel_interactivo"
+CONF="${XDG_CONFIG_HOME:-$HOME/.config}/obrevision"
+LOGDIR="${XDG_STATE_HOME:-$HOME/.local/state}/obrevision"; mkdir -p "$LOGDIR" "$CONF"
+LOG="$LOGDIR/panel.log"
+
+render=""; consola=0
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --seguro) render=compat; shift ;;
+    --render) render="${2:-}"; shift 2 ;;
+    --fps) export OBREVISION_FPS=1; shift ;;
+    --sin-adaptar) export OBREVISION_ADAPTAR=0; shift ;;
+    --consola) consola=1; shift ;;
+    -h|--ayuda) sed -n '2,10p' "$0"; exit 0 ;;
+    *) echo "Opción desconocida: $1"; exit 2 ;;
+  esac
+done
+[[ -n "$render" ]] || render="${OBREVISION_RENDER_FORZADO:-}"
+if [[ -z "$render" ]]; then
+  render="${OBREVISION_RENDER_INICIAL:-auto}"
+  [[ "$render" == auto ]] && render="$(cat "$CONF/render" 2>/dev/null || echo shm)"
+fi
+
+# Modos de dibujado de WebKitGTK (la causa de los ~20 FPS era "compat": dibuja todo con la CPU).
+unset WEBKIT_DISABLE_DMABUF_RENDERER WEBKIT_DMABUF_RENDERER_FORCE_SHM WEBKIT_DISABLE_COMPOSITING_MODE \
+      WEBKIT_SKIA_ENABLE_CPU_RENDERING LIBGL_ALWAYS_SOFTWARE
+case "$render" in
+  gpu)      export __NV_DISABLE_EXPLICIT_SYNC=1 ;;                                  # GPU + DMA-BUF directo
+  gpu-cpu)  export __NV_DISABLE_EXPLICIT_SYNC=1 WEBKIT_SKIA_ENABLE_CPU_RENDERING=1 \
+                   WEBKIT_SKIA_CPU_PAINTING_THREADS="${WEBKIT_SKIA_CPU_PAINTING_THREADS:-4}" ;;  # composición GPU, pintura en 4 núcleos
+  shm)      export __NV_DISABLE_EXPLICIT_SYNC=1 WEBKIT_DMABUF_RENDERER_FORCE_SHM=1 ;;  # GPU, entrega por memoria compartida
+  compat)   export WEBKIT_DISABLE_DMABUF_RENDERER=1 ;;                               # CPU (lento, pero siempre se ve)
+  software) export WEBKIT_DISABLE_DMABUF_RENDERER=1 WEBKIT_DISABLE_COMPOSITING_MODE=1 LIBGL_ALWAYS_SOFTWARE=1 ;;
+  *) echo "Modo de dibujado desconocido: $render (usa gpu, gpu-cpu, shm, compat o software)"; exit 2 ;;
+esac
+export OBREVISION_RENDER="$render" PYWEBVIEW_GUI=gtk PYTHONNOUSERSITE=1
+export OBREVISION_ASISTENTE="${OBREVISION_ASISTENTE:-auto}"   # Quibar: auto = lo enciende el panel (obrevision.env)
+export OBREVISION_ADAPTAR="${OBREVISION_ADAPTAR:-1}"
+
+for _ in $(seq 1 20); do systemctl is-active --quiet mysql 2>/dev/null && break; sleep 1; done
+cd "$APP" || { echo "No existe $APP"; exit 1; }
+echo "=== $(date '+%F %T') inicio · dibujado $render" >>"$LOG"
+if ((consola)); then
+  "$APP/.venv/bin/python" -u -m app.desktop 2>&1 | tee -a "$LOG"; exit "${PIPESTATUS[0]}"
+fi
+exec "$APP/.venv/bin/python" -m app.desktop >>"$LOG" 2>&1

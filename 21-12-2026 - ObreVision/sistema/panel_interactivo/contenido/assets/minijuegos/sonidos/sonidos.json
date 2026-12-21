@@ -1,0 +1,6 @@
+{
+  "_formato": "Opcional. Sonidos propios de acierto, error y fin de juego (mp3, ogg o wav en esta carpeta). Vacío = sonidos sintetizados incluidos.",
+  "acierto": "",
+  "error": "",
+  "victoria": ""
+}

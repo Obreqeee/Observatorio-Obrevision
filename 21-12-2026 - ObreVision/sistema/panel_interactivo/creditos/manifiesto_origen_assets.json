@@ -1,0 +1,92 @@
+{
+  "proyecto": "Obrevision-panel-interactivo",
+  "fecha": "2026-11-09",
+  "fuente": "ASSETS del paquete OBRevision_MVP_MAESTRO (09-11-2026)",
+  "nota": "original = extraído del proyecto del usuario; provisional = parche visual anterior, reemplazable por el usuario desde ObreGestor; muestra = ejemplo, no sustituye a ningún recurso real.",
+  "archivos": [
+    {
+      "archivo": "assets/decoracion/hojas_borde_derecho.png",
+      "origen_paquete": "03_DECORACION/hojas_borde_derecho.png",
+      "caracter": "provisional",
+      "sha256": "391d3bd2dfbdbb41d44a94feba23459715398aee5603c4b61e86963a6be39426",
+      "bytes": 75787
+    },
+    {
+      "archivo": "assets/decoracion/hojas_borde_izquierdo.png",
+      "origen_paquete": "03_DECORACION/hojas_borde_izquierdo.png",
+      "caracter": "provisional",
+      "sha256": "49f0e9f4387e6ba517065e1acf64b73750b3e66541c1287d64a4b02e62b4de8a",
+      "bytes": 76751
+    },
+    {
+      "archivo": "assets/decoracion/hojas_esquina_inferior_derecha.png",
+      "origen_paquete": "03_DECORACION/hojas_esquina_inferior_derecha.png",
+      "caracter": "provisional",
+      "sha256": "be769cee84143a5c9200a5d031eee0612bb359674c85bfff732d8e8c10b82c7c",
+      "bytes": 136150
+    },
+    {
+      "archivo": "assets/decoracion/hojas_esquina_inferior_izquierda.png",
+      "origen_paquete": "03_DECORACION/hojas_esquina_inferior_izquierda.png",
+      "caracter": "provisional",
+      "sha256": "04f6a6d2bbf42a3c8a1e2114e367975e6e7194dc467c2a7923bdade88a593d2b",
+      "bytes": 134669
+    },
+    {
+      "archivo": "assets/decoracion/hojas_esquina_superior_derecha.png",
+      "origen_paquete": "03_DECORACION/hojas_esquina_superior_derecha.png",
+      "caracter": "provisional",
+      "sha256": "33f66099878c82c712188d05cc4b9d4d459e522ce0518bd068e4db70277dc524",
+      "bytes": 135038
+    },
+    {
+      "archivo": "assets/decoracion/hojas_esquina_superior_izquierda.png",
+      "origen_paquete": "03_DECORACION/hojas_esquina_superior_izquierda.png",
+      "caracter": "provisional",
+      "sha256": "2eac6e21b261cb36d156986a7aa528f3250286ed4bf11edbaf44831dd8da8adc",
+      "bytes": 136156
+    },
+    {
+      "archivo": "assets/iconos_ui/hembra.png",
+      "origen_paquete": "05_ICONOS_UI/hembra.png",
+      "caracter": "provisional",
+      "sha256": "de687b42f8fe8441c3cdb0d18e28c1ba1976d068df0f06c2f2dd405b353cbdad",
+      "bytes": 3366
+    },
+    {
+      "archivo": "assets/iconos_ui/icono_ave_ejemplo_512.png",
+      "origen_paquete": "05_ICONOS_UI/icono_ave_ejemplo_512.png",
+      "caracter": "muestra",
+      "sha256": "6a637eab3d31bc5a5cacd4988b972b4d187b8702c21f8777b5171eae550712be",
+      "bytes": 5021
+    },
+    {
+      "archivo": "assets/iconos_ui/macho.png",
+      "origen_paquete": "05_ICONOS_UI/macho.png",
+      "caracter": "provisional",
+      "sha256": "7c095c9df1f163e76218e4a9fe15175535c84578a28271732545d688e6ff861f",
+      "bytes": 3740
+    },
+    {
+      "archivo": "assets/marcas/obrevision/logo_obrevision_original.png",
+      "origen_paquete": "01_IDENTIDAD/logo_obrevision_original.png",
+      "caracter": "original",
+      "sha256": "8b7357fb9af69614733a5f8ce0889133c52ac82f9c476f2fe5ecf295b25f2244",
+      "bytes": 52486
+    },
+    {
+      "archivo": "assets/pantallas_carga/provisional.png",
+      "origen_paquete": "04_PANTALLAS/pantallas_carga/provisional.png",
+      "caracter": "provisional",
+      "sha256": "262cef8b95ea5677d3a96552687d81e56a1d5af095b0dde22a3041fd0135c6fb",
+      "bytes": 83364
+    },
+    {
+      "archivo": "assets/pantallas_reposo/provisional.png",
+      "origen_paquete": "04_PANTALLAS/pantallas_reposo/provisional.png",
+      "caracter": "provisional",
+      "sha256": "227dfc62688ee5b5cac465fc8061881da72c4fd512884ef1ca4f9c6a05cb2fc7",
+      "bytes": 506074
+    }
+  ]
+}

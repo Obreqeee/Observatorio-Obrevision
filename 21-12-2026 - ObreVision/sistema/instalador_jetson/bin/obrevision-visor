@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# ObreVision · visor artificial en la Jetson (YOLO con TensorRT FP16 si está exportado; si no, PyTorch CUDA).
+#   obrevision-visor             abre el visor (pantalla completa; F8 rendimiento, Esc salir)
+#   obrevision-visor --pytorch   usa best.pt aunque exista el motor TensorRT
+#   obrevision-visor --consola   registro en la terminal
+set -uo pipefail
+HOME_OBV="${OBREVISION_HOME:-/opt/obrevision}"
+cargar_env_obv() {   # solo CLAVE=valor; lo que ya venga en el entorno tiene prioridad
+  local l
+  [[ -f "$HOME_OBV/obrevision.env" ]] || return 0
+  while IFS= read -r l; do
+    [[ "$l" =~ ^([A-Z_][A-Z0-9_]*)=(.*)$ ]] || continue
+    [[ -n "${!BASH_REMATCH[1]+x}" ]] || export "${BASH_REMATCH[1]}=${BASH_REMATCH[2]}"
+  done <"$HOME_OBV/obrevision.env"
+}
+cargar_env_obv
+APP="$HOME_OBV/app/panel_vision_artificial"
+LOGDIR="${XDG_STATE_HOME:-$HOME/.local/state}/obrevision"; mkdir -p "$LOGDIR"
+LOG="$LOGDIR/visor.log"
+pytorch=0; consola=0
+for a in "$@"; do case "$a" in --pytorch) pytorch=1 ;; --consola) consola=1 ;; -h|--ayuda) sed -n '2,5p' "$0"; exit 0 ;; esac; done
+
+export OBREVISION_VISION_MODE=mysql PYTHONNOUSERSITE=1 YOLO_AUTOINSTALL=false YOLO_OFFLINE=true PYWEBVIEW_GUI=gtk
+MODELOS="$APP/assets/models"
+unset OBREVISION_MODELO
+if ((pytorch == 0)) && [[ -s "$MODELOS/best.engine" && -s "$MODELOS/best.engine.trt" ]]; then
+  # El motor solo sirve con la misma versión de TensorRT con que se exportó.
+  actual="$("$APP/.venv/bin/python" -c 'import tensorrt;print(tensorrt.__version__)' 2>/dev/null || true)"
+  if [[ -n "$actual" && "$actual" == "$(cat "$MODELOS/best.engine.trt")" ]]; then
+    export OBREVISION_MODELO="$MODELOS/best.engine"
+  else
+    echo "$(date '+%F %T') TensorRT cambió ($actual): se usa best.pt. Vuelve a exportar con obrevision-tensorrt." >>"$LOG"
+  fi
+fi
+for _ in $(seq 1 20); do systemctl is-active --quiet mysql 2>/dev/null && break; sleep 1; done
+cd "$APP" || { echo "No existe $APP"; exit 1; }
+echo "=== $(date '+%F %T') inicio · modelo ${OBREVISION_MODELO:-best.pt}" >>"$LOG"
+if ((consola)); then
+  "$APP/.venv/bin/python" -u main.py 2>&1 | tee -a "$LOG"; exit "${PIPESTATUS[0]}"
+fi
+exec "$APP/.venv/bin/python" main.py >>"$LOG" 2>&1

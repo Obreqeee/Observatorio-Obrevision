@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# ObreVision · renueva el certificado de MySQL con las IP actuales de la Jetson (si cambió la IP)
+# y muestra cómo conectar ObreGestor desde Windows.   sudo obrevision-red
+set -euo pipefail
+HOME_OBV="${OBREVISION_HOME:-/opt/obrevision}"
+[[ $EUID -eq 0 ]] || exec sudo "$0" "$@"
+# shellcheck source=/dev/null
+source "$HOME_OBV/instalador/lib/comun.sh"
+# shellcheck source=/dev/null
+source "$HOME_OBV/instalador/lib/tls_mysql.sh"
+generar_tls_mysql 0
+exportar_ca "$HOME_OBV/para_windows"
+systemctl restart mysql
+ok "Certificado del servidor: ${TLS_SAN//,/ }"
+info "En Windows (INSTALAR_WINDOWS.bat jetson) usa:  $(hostname -s).local   o   $(ip_principal | cut -d' ' -f1)"
+info "Certificado para Windows: $HOME_OBV/para_windows/obrevision-mysql-ca.pem (no cambia al renovar)"

@@ -1,0 +1,45 @@
+# ---------------------------------------------------------------------------------------------
+# ObreVision IA · Suite Colbún
+# Lo que el instalador crea o descarga en cada equipo no se sube al repositorio.
+# ---------------------------------------------------------------------------------------------
+
+# Entornos de Python y cachés
+.venv/
+.venv.anterior-*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Estado local de cada instalación: credenciales DPAPI, UUID del equipo, registros, temporales
+runtime/
+runtime_instalador/
+*.log
+*.dpapi
+*.dpapi.anterior
+*.lock
+.env
+!.env.ejemplo
+
+# Respaldos reales de la base de datos (traen cuentas y datos del centro).
+# En el repositorio va sistema/base_datos/obrevision_db_prueba.sql.
+sistema/bd*.sql
+_respaldo_antes_*/
+_para_borrar/
+
+# Modelos y motores que descarga el instalador (superan el límite de GitHub)
+sistema/panel_asistente_quibar/modelos/*.bin
+sistema/panel_asistente_quibar/modelos/*.gguf
+sistema/panel_asistente_quibar/modelos/*.onnx
+sistema/panel_asistente_quibar/modelos/*.onnx.json
+sistema/panel_asistente_quibar/motor_llm/
+sistema/panel_asistente_quibar/motor_llm.*/
+sistema/panel_interactivo/modelos/vosk-model-*/
+sistema/panel_vision_artificial/assets/models/*.engine*
+
+# Capturas de cámara: el visor no guarda imágenes
+sistema/panel_interactivo/contenido/capturas/
+
+# Windows
+Thumbs.db
+desktop.ini

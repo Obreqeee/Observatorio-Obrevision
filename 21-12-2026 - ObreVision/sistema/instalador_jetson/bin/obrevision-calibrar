@@ -1,0 +1,99 @@
+#!/usr/bin/env bash
+# ObreVision · elige el modo de dibujado más fluido para el panel en ESTA pantalla.
+#
+# Abre el panel real unos segundos con cada modo (gpu, shm, gpu-cpu, compat), mide los FPS con la pantalla
+# de espera (paisaje + aves volando) y deslizando el catálogo, y pregunta si se vio bien. Guarda el mejor
+# en ~/.config/obrevision/render; obrevision-panel lo usa desde entonces.
+#
+#   obrevision-calibrar              calibración completa (unos 2 minutos)
+#   obrevision-calibrar --auto       sin preguntas (elige el más rápido entre los que midieron)
+#   obrevision-calibrar --ver        muestra el modo guardado y las últimas mediciones
+set -uo pipefail
+HOME_OBV="${OBREVISION_HOME:-/opt/obrevision}"
+APP="$HOME_OBV/app/panel_interactivo"
+CONF="${XDG_CONFIG_HOME:-$HOME/.config}/obrevision"; mkdir -p "$CONF"
+MED="$APP/runtime/logs/rendimiento.jsonl"
+MODOS=(${OBREVISION_MODOS_CALIBRAR:-gpu shm gpu-cpu compat})
+SEG="${OBREVISION_SEG_CALIBRAR:-8}"
+auto=0
+[[ $EUID -ne 0 ]] || { echo "Ejecútalo con tu usuario (sin sudo), dentro de la sesión gráfica."; exit 1; }
+case "${1:-}" in
+  --auto) auto=1 ;;
+  --ver) echo "Modo guardado: $(cat "$CONF/render" 2>/dev/null || echo 'ninguno (se usa shm)')"
+         [[ -f "$MED" ]] && tail -n 12 "$MED"; exit 0 ;;
+  -h|--ayuda) sed -n '2,11p' "$0"; exit 0 ;;
+esac
+[[ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]] || { echo "No hay sesión gráfica (DISPLAY/WAYLAND_DISPLAY)."; exit 1; }
+[[ -t 0 ]] || auto=1
+if pgrep -u "$USER" -f 'python.* -m app.desktop' >/dev/null; then
+  echo "El panel está abierto. Ciérralo (Esc + PIN) y vuelve a ejecutar la calibración."; exit 1
+fi
+
+leer() {   # modo desde_linea -> "fps_espera fps_catalogo p10_min" (vacío si no midió)
+  python3 - "$MED" "$2" "$1" <<'PY'
+import json, sys
+ruta, desde, modo = sys.argv[1], int(sys.argv[2]), sys.argv[3]
+r = {}
+try:
+    lineas = open(ruta, encoding='utf-8').read().splitlines()[desde:]
+except OSError:
+    lineas = []
+for l in lineas:
+    try:
+        d = json.loads(l)
+    except ValueError:
+        continue
+    if d.get('render') == modo and d.get('tipo', '').startswith('medir-'):
+        r[d['tipo']] = d
+e, c = r.get('medir-espera', {}), r.get('medir-catalogo', {})
+if e or c:
+    p10 = min(x.get('fps_p10', 0) for x in (e, c) if x)
+    print(f"{e.get('fps', 0):.0f} {c.get('fps', 0):.0f} {p10:.0f}")
+PY
+}
+
+echo "Calibración del panel: ${#MODOS[@]} modos × ~$((SEG + 10)) s. No toques la pantalla mientras mide."
+declare -A PUNTAJE=()
+for modo in "${MODOS[@]}"; do
+  desde=0; [[ -f "$MED" ]] && desde="$(wc -l <"$MED")"
+  printf '\n  · %-8s midiendo... ' "$modo"
+  OBREVISION_MEDIR="$SEG" OBREVISION_ADAPTAR=0 setsid "$HOME_OBV/bin/obrevision-panel" --render "$modo" &
+  pid=$!
+  listo=0
+  for _ in $(seq 1 $((SEG + 30))); do
+    sleep 1
+    if [[ -f "$MED" ]] && tail -n +"$((desde + 1))" "$MED" | grep -q "\"medir-fin\".*\"render\": \"$modo\"\|\"render\": \"$modo\".*\"medir-fin\""; then
+      listo=1; break
+    fi
+    kill -0 "$pid" 2>/dev/null || break
+  done
+  visto="s"
+  if ((auto == 0)) && kill -0 "$pid" 2>/dev/null; then
+    read -rp "¿Se veía bien (sin pantalla en blanco ni parpadeos)? [S/n] " visto </dev/tty
+  fi
+  kill -TERM -- "-$pid" 2>/dev/null || kill -TERM "$pid" 2>/dev/null
+  sleep 2; kill -KILL -- "-$pid" 2>/dev/null || true
+  wait "$pid" 2>/dev/null
+  res="$(leer "$modo" "$desde")"
+  if ((listo == 0)) || [[ -z "$res" ]]; then
+    echo "  sin medición (la ventana no llegó a dibujar)"; continue
+  fi
+  read -r fe fc p10 <<<"$res"
+  printf '  espera %s FPS · catálogo %s FPS · peores cuadros %s FPS' "$fe" "$fc" "$p10"
+  if [[ "${visto,,}" =~ ^n ]]; then echo "  (descartado: no se veía bien)"; continue; fi
+  echo
+  PUNTAJE[$modo]=$(( (fe < fc ? fe : fc) * 10 + p10 ))   # manda el escenario más lento; desempata la regularidad
+done
+
+mejor=""; mp=-1
+for modo in "${MODOS[@]}"; do
+  [[ -n "${PUNTAJE[$modo]:-}" ]] || continue
+  if (( PUNTAJE[$modo] > mp )); then mp=${PUNTAJE[$modo]}; mejor=$modo; fi
+done
+echo
+if [[ -z "$mejor" ]]; then
+  echo "Ningún modo midió bien. Se deja 'compat' (siempre se ve, aunque más lento)."; mejor=compat
+fi
+echo "$mejor" >"$CONF/render"
+echo "Modo elegido: $mejor  (guardado en $CONF/render). El panel lo usará desde ahora."
+echo "Para volver a medir: obrevision-calibrar · Para forzar uno: obrevision-panel --render MODO"

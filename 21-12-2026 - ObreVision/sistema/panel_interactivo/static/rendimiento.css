@@ -1,0 +1,63 @@
+/* ObreVision · modo liviano (Jetson y equipos sin GPU dedicada).
+   Solo actúa con <html class="ov-liviano">, que se activa abriendo la página con ?modo=liviano
+   (el lanzador lo hace si OBREVISION_UI=liviano). En Windows, sin esa clase, nada cambia.
+
+   Qué quita y por qué:
+   - backdrop-filter: blur() sobre el paisaje de fondo obliga a re-desenfocar la imagen completa
+     en cada cuadro. Es lo más caro de la interfaz en WebKitGTK.
+   - drop-shadow() en imágenes que además se animan (las aves del catálogo flotando): se vuelve
+     a calcular la sombra en cada cuadro.
+   - Animaciones decorativas en bucle (aves flotando, flecha, joystick, ruleta pequeña, cisne de
+     la pantalla de espera, desenfoque del modo por voz). Las animaciones que informan un estado
+     (escuchando, pensando, cargando) se mantienen. */
+
+html.ov-liviano *,
+html.ov-liviano *::before,
+html.ov-liviano *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Sin el desenfoque, los paneles translúcidos se hacen algo más opacos para que se lean igual. */
+html.ov-liviano .scene-heading,
+html.ov-liviano .bird-nameplate,
+html.ov-liviano .content-info .group-title { background: #fffffff2 !important; }
+html.ov-liviano .bird-num { background: #ffffffeb !important; }
+html.ov-liviano .access-panel { background: #fffffffa !important; }
+html.ov-liviano .modal-backdrop,
+html.ov-liviano .exit-backdrop { background: #092e45e0 !important; }
+html.ov-liviano .idle-cta { background: #0e3b51cc !important; }
+
+/* Sombras calculadas por filtro: fuera. La silueta del juego (brightness(0)) se conserva. */
+html.ov-liviano .bird-art img,
+html.ov-liviano .bird-card:hover .bird-art img,
+html.ov-liviano .catalog-scroll .bird-card:hover .bird-art img,
+html.ov-liviano .catalog-nav,
+html.ov-liviano .idle-figure,
+html.ov-liviano .detail-photo .hero-illustration,
+html.ov-liviano .game-board .question-image,
+html.ov-liviano .roulette-wrap,
+html.ov-liviano .wheel-arrow,
+html.ov-liviano .wheel-option img,
+html.ov-liviano .mg-reveal img,
+html.ov-liviano .mystery-image.revealed { filter: none !important; }
+html.ov-liviano .mystery-image:not(.revealed) { filter: brightness(0) !important; }
+
+/* Animaciones decorativas en bucle: quietas, y sin capas de composición reservadas. */
+html.ov-liviano .bird-art img,
+html.ov-liviano .bird-card .bird-art img,
+html.ov-liviano .catalog-nav,
+html.ov-liviano .surprise-action .wheel-mini,
+html.ov-liviano .play-action .play-glyph .ico,
+html.ov-liviano .big-action .play-glyph .ico,
+html.ov-liviano .idle-figure,
+html.ov-liviano .idle-figure.swan,
+html.ov-liviano .idle-figure.grebe,
+html.ov-liviano .idle-cta {
+  animation: none !important;
+  will-change: auto !important;
+}
+
+/* Modo por voz: la capa de paisaje desenfocado que deriva 48 s se oculta. */
+html.ov-liviano .vm-blur { display: none !important; }
+html.ov-liviano .vm-blur-inner { filter: none !important; animation: none !important; }

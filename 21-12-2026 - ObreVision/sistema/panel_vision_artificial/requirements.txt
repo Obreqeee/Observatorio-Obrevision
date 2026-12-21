@@ -1,0 +1,15 @@
+# Windows: ejecutar CONFIGURAR_VISION.bat opcion 1. El instalador selecciona
+# y verifica torch/torchvision ANTES de instalar estos requisitos.
+# Jetson: requiere wheels de PyTorch compatibles con su JetPack (no usar el instalador Windows).
+customtkinter>=5.2,<6
+opencv-python>=4.8,<5
+numpy>=1.26,<3
+pillow>=10,<13
+mysql-connector-python>=9,<27
+python-dotenv>=1,<2
+psutil>=5.9,<8
+nvidia-ml-py>=12
+ultralytics>=8.4.215,<9
+
+# Ventana HTML/CSS incrustada en Python; NO usa navegador externo.
+pywebview>=5.3,<7

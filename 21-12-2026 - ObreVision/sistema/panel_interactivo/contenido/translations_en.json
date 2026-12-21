@@ -1,0 +1,107 @@
+{
+  "1": {
+    "nombre_comun": "Black-necked swan",
+    "descripcion": "A large waterbird, easy to recognize by its white body, black neck and striking red knob at the base of its bill.",
+    "alimentacion": "Mainly herbivorous. Eats algae, tender aquatic plants and occasionally small invertebrates.",
+    "habitat": "Lakes, lagoons and wetlands with calm freshwater or brackish water.",
+    "dato_curioso": "Parents often carry their chicks on their backs as they swim, keeping them warm and safe."
+  },
+  "2": {
+    "nombre_comun": "Yellow-billed pintail",
+    "descripcion": "A medium-sized duck with mottled brown camouflage plumage. Its yellow bill has a distinctive black tip.",
+    "alimentacion": "Omnivorous. Eats seeds, grasses, aquatic insects and small crustaceans.",
+    "habitat": "Highly adaptable: lives in wetlands, rivers, lakes and irrigation reservoirs across much of Chile.",
+    "dato_curioso": "One of the most common ducks in Chile. In flight, flocks often form lines or a loose V shape."
+  },
+  "3": {
+    "nombre_comun": "Red-gartered coot",
+    "descripcion": "A sturdy waterbird with sooty-black plumage, a yellow forehead shield and a yellowish bill with red markings.",
+    "alimentacion": "Tender aquatic shoots, seeds and some small invertebrates found in mud.",
+    "habitat": "Lagoons and wetlands with thick shoreline vegetation, such as reeds and rushes, where it can hide.",
+    "dato_curioso": "Taking off is hard for these birds: they must run a long way across the water, splashing with their large feet."
+  },
+  "4": {
+    "nombre_comun": "Lake duck",
+    "descripcion": "A small diving duck. During breeding season, the male has beautiful reddish-brown feathers and a bright sky-blue bill.",
+    "alimentacion": "Seeds, aquatic roots and insects that live near the bottom of the water.",
+    "habitat": "Deep lagoons and calm freshwater bodies.",
+    "dato_curioso": "The male has an unusually long reproductive organ relative to its body size."
+  },
+  "5": {
+    "nombre_comun": "Red shoveler",
+    "descripcion": "A medium-sized duck, instantly recognizable by its very large, dark, spoon-shaped bill.",
+    "alimentacion": "Filters plankton, microorganisms and seeds from silt and mud.",
+    "habitat": "Shallow lagoons and nutrient-rich coastal wetlands.",
+    "dato_curioso": "Its unusual bill has tiny comb-like structures along its edges, working as a filter to catch food from muddy water."
+  },
+  "6": {
+    "nombre_comun": "Spectacled duck",
+    "descripcion": "A duck with dark brown and copper plumage. Its signature marks are a large white oval in front of each eye and a white throat patch.",
+    "alimentacion": "Seeds, aquatic plant leaves and small invertebrates.",
+    "habitat": "Fast-flowing rivers and forest-fringed lakes, especially in southern Chile.",
+    "dato_curioso": "Instead of a typical duck quack, its call sounds surprisingly like the bark of a small dog."
+  },
+  "7": {
+    "nombre_comun": "Great grebe",
+    "descripcion": "A large, elegant diving bird with a long neck, reddish tones and a very sharp, dagger-like bill.",
+    "alimentacion": "Mainly carnivorous. Hunts small fish, freshwater crabs and young fish.",
+    "habitat": "Open lakes, estuaries and sheltered marine coastal areas.",
+    "dato_curioso": "Great grebes build floating nests from algae and reeds, anchoring them to aquatic plants so the current cannot carry them away."
+  },
+  "8": {
+    "nombre_comun": "Silvery grebe",
+    "descripcion": "A small diving bird with very pale grey, almost white plumage, and a tuft of yellowish feathers behind each eye.",
+    "alimentacion": "Small crustaceans, aquatic insects and their larvae.",
+    "habitat": "High-Andean lagoons in summer; lowland lakes and coasts in winter.",
+    "dato_curioso": "Its legs are set far back on its body: that makes walking on land awkward, but it is an excellent diver."
+  },
+  "9": {
+    "nombre_comun": "Baird's sandpiper",
+    "descripcion": "A small shorebird with a scaly brown back, pale breast and short black legs.",
+    "alimentacion": "Insects, tiny molluscs and crustaceans, picked rapidly from wet mud.",
+    "habitat": "Muddy lakeshores, wetlands and sandy beaches.",
+    "dato_curioso": "An incredible long-distance traveller! It breeds in the Arctic and migrates thousands of kilometres to Chilean Patagonia every year."
+  },
+  "10": {
+    "nombre_comun": "South American snipe",
+    "descripcion": "A wetland bird with remarkably well-camouflaged brown plumage and an exceptionally long, straight bill.",
+    "alimentacion": "Earthworms, insects and larvae, probed from deep in soft mud.",
+    "habitat": "Marshy meadows, swamps, flooded grasslands and streambanks.",
+    "dato_curioso": "During courtship flights it dives steeply; air passing through its tail feathers produces a vibrating sound much like a sheep bleating."
+  },
+  "11": {
+    "nombre_comun": "Great egret",
+    "descripcion": "A very tall, slender heron with pure white feathers, black legs and a long yellow bill.",
+    "alimentacion": "Fish, frogs, small reptiles and rodents.",
+    "habitat": "Riverbanks, lakeshores, wetlands and estuaries, where it looks for food in shallow water.",
+    "dato_curioso": "During breeding season, long silky back feathers called aigrettes grow. In the past these were used on hats, pushing egrets close to extinction."
+  },
+  "12": {
+    "nombre_comun": "Black-crowned night heron",
+    "descripcion": "A mostly nocturnal heron with a sturdy body, dark crown and reddish eyes.",
+    "alimentacion": "Fish, amphibians, crustaceans and insects.",
+    "habitat": "Wetlands, riverbanks and areas with dense vegetation.",
+    "dato_curioso": "Its characteristic night call features in many folk traditions of southern Chile."
+  },
+  "13": {
+    "nombre_comun": "Barn owl",
+    "descripcion": "A pale, golden-toned nocturnal bird of prey, recognizable by its flat, heart-shaped face.",
+    "alimentacion": "Strictly carnivorous, feeding mainly on mice and other small wild rodents.",
+    "habitat": "Open forests, farmland, old barns and church towers.",
+    "dato_curioso": "Special fringes on its wing feathers reduce air turbulence, allowing it to fly almost silently and surprise its prey."
+  },
+  "14": {
+    "nombre_comun": "Black-throated huet-huet",
+    "descripcion": "A medium-sized, plump-looking forest-floor bird. It is dark brown with a rusty chest patch, strong legs and an upright tail.",
+    "alimentacion": "Insects, worms, beetles and seeds uncovered by vigorously scratching the leaf litter.",
+    "habitat": "Found only in the cool, humid forests of southern Chile, moving along the ground among thick vegetation and bamboo.",
+    "dato_curioso": "Its name imitates its voice: the powerful territorial call echoes through the forest like “huet-huet!”."
+  },
+  "15": {
+    "nombre_comun": "Chilean flamingo",
+    "descripcion": "A tall, slender and unmistakable bird, with an extremely long neck and legs, soft pink plumage and red-looking knee joints.",
+    "alimentacion": "Microalgae and tiny planktonic crustaceans filtered from mud.",
+    "habitat": "High-Andean salt flats, shallow brackish lagoons and some coastal estuaries.",
+    "dato_curioso": "Flamingos are born grey, not pink. Their pink colour comes from carotenoid pigments in the tiny crustaceans they eat."
+  }
+}
